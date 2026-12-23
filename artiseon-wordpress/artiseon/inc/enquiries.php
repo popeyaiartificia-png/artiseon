@@ -16,6 +16,16 @@ add_action( 'init', function () {
 	) );
 } );
 
+// The list shows every submitted detail, so a lead can be read without opening it.
+add_filter( 'manage_artiseon_enquiry_posts_columns', function ( $cols ) {
+	return array( 'cb' => $cols['cb'], 'title' => 'Lead', 'details' => 'Details', 'date' => $cols['date'] );
+} );
+add_action( 'manage_artiseon_enquiry_posts_custom_column', function ( $col, $id ) {
+	if ( 'details' === $col ) {
+		echo nl2br( esc_html( wp_strip_all_tags( get_post( $id )->post_content ) ) );
+	}
+}, 10, 2 );
+
 add_action( 'rest_api_init', function () {
 	register_rest_route( 'artiseon/v1', '/enquiry', array(
 		'methods'             => 'POST',
