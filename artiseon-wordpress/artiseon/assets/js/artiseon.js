@@ -107,9 +107,14 @@ document.addEventListener("DOMContentLoaded", () => {
 const hashTarget = () => {
   const target = location.hash && document.getElementById(location.hash.slice(1));
   if (target && target.matches("details")) target.open = true;
+  const tabs = [...document.querySelectorAll(".in-tabs a")]; // Services page: mark the picked group's tab
+  if (tabs.some((t) => t.hash)) {
+    const on = tabs.find((t) => t.hash && t.hash === location.hash) || tabs[0];
+    tabs.forEach((t) => (t === on ? t.setAttribute("aria-current", t.hash ? "true" : "page") : t.removeAttribute("aria-current")));
+  }
   return target;
 };
-window.addEventListener("hashchange", hashTarget);
+window.addEventListener("hashchange", () => { hashTarget(); window.ScrollTrigger?.refresh(); }); // the page may have changed height
 window.addEventListener("load", () => {
   const target = hashTarget();
   if (target && performance.getEntriesByType("navigation")[0]?.type === "navigate") target.scrollIntoView();
