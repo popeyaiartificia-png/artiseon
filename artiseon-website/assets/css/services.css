@@ -1,8 +1,8 @@
 /* /services/ only (markup: tools/services_page.py). The hero frame comes from industries.css. */
 
-/* ---------- hero: one label above each pillar, placed in % of the photo ---------- */
+/* ---------- hero: one label above each screen, placed in % of the photo ---------- */
 .in-services li { width: 20%; }
-.in-services li:nth-child(1) { left: 42.5%; top: 7.5%; } .in-services li:nth-child(2) { left: 60%; top: 13%; } .in-services li:nth-child(3) { left: 74.5%; top: 7.5%; }
+.in-services li:nth-child(1) { left: 45%; top: 19%; } .in-services li:nth-child(2) { left: 61%; top: 14%; } .in-services li:nth-child(3) { left: 74.5%; top: 19%; }
 
 /* ---------- a group: one large service, three beside it ---------- */
 .sv-group { scroll-margin-top: 16px; }
@@ -56,11 +56,11 @@
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1199px) {
+  .in-scene.in-services { margin-top: 12px; } .in-scene.in-services .in-asks li { top: auto; bottom: 67%; left: 41%; width: 54%; } /* just above the screens */
   .sv-group .section-inner { padding: 56px 28px; } :is(.sv-head, .sv-cols) { gap: 28px; } .sv-row { grid-template-columns: 112px minmax(0, 1fr); gap: 18px; } .sv-rows .sv-row > i { display: none; }
   .sv-prog { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sv-prog > li:nth-child(odd) { padding-left: 0; border-left: 0; } .sv-prog > li:nth-child(even) { padding-right: 0; } .sv-prog > li:nth-child(n+3) { border-top: 1px solid #2c2c2c; }
 }
 @media (max-width: 899px) {
-  .in-scene.in-services .in-asks li { top: auto; bottom: 4%; left: 41%; width: 54%; }
   .sv-head { grid-template-columns: minmax(0, 1fr); gap: 12px; } .sv-cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .sv-rows { grid-template-rows: none; } .sv-group .sv-lead { min-height: 400px; } .sv-row { padding: 16px 0; }
 }
 @media (max-width: 575px) {

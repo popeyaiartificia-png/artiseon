@@ -1,6 +1,6 @@
 """/services/: the twelve services in brief, in three groups of four, then the ready-made programmes.
-Hero: the photo gen/banner-services.webp brought to life by assets/js/industries.js (data-photo="hub" = its plain setting), one pillar lit per discipline
-(data-spot: x, y, how far the others dim).
+Hero: the photo gen/banner-services.webp brought to life by assets/js/industries.js (data-photo="services"), one screen lit per discipline
+(data-spot: x, y of the light, how far the rest dims).
 Styles: assets/css/industries.css for the hero frame, assets/css/services.css for the rest. Thumbnails: gen/svc-<key>.webp, 4:3 crops of the service banners."""
 from layout import *
 from data import FAQ_GENERAL, PROGRAMMES, SERVICES
@@ -27,9 +27,9 @@ GROUPS = [
         ("llm-ads", "LLM ads", "We run paid placements in AI assistants, where the platform and your market allow them."),
         ("pr", "Digital PR and authority", "We build mentions and references in publications your buyers trust.")]),
 ]
-# One per pillar, left to right: what the buyer types, the discipline, what happens, where the pillar stands in the photo.
-ASKS = [("custom box printer", "SEO", "Found in the results", (.53, .46)), ("Who prints custom boxes?", "AEO", "Given as the answer", (.70, .44)),
-        ("Shortlist three box printers", "GEO", "Named by AI", (.88, .46))]
+# One per screen, left to right: what the buyer types, the discipline, what happens, where its light is centred (the outer two sit wide, so the middle screen dims).
+ASKS = [("custom box printer", "SEO", "Found in the results", (.44, .60)), ("Who prints custom boxes?", "AEO", "Given as the answer", (.71, .58)),
+        ("Shortlist three box printers", "GEO", "Named by AI", (.98, .60))]
 
 
 def hero():
@@ -39,8 +39,8 @@ def hero():
     tabs = f'<li><a href="{HUB}" aria-current="page">All services</a></li>' + "".join(f'<li><a href="#{sid}">{tab}</a></li>' for sid, tab, *_ in GROUPS)
     return f"""<section class="in-hero" aria-labelledby="hero-title"><link rel="stylesheet" href="{asset("css/industries.css")}"><link rel="stylesheet" href="{asset("css/services.css")}"><div class="container"><div class="in-frame square-dot">
   <div class="in-card">
-    <div class="in-scene in-services" data-photo="hub">
-      <picture><source media="(max-width: 600px)" srcset="{GEN}/banner-services-small.webp" width="1100" height="573"><img src="{GEN}/banner-services.webp" alt="Three glass pillars filled with green light, joined by one glowing ring" width="1920" height="1000" fetchpriority="high"></picture>
+    <div class="in-scene in-services" data-photo="services">
+      <picture><source media="(max-width: 600px)" srcset="{GEN}/banner-services-small.webp" width="1100" height="573"><img src="{GEN}/banner-services.webp" alt="Three glass screens on a desk: a search results page, a highlighted answer card and an AI chat reply" width="1920" height="1000" fetchpriority="high"></picture>
       <ol class="in-asks" aria-hidden="true">{asks}</ol>
     </div>
     <div class="in-copy">

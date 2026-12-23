@@ -6,9 +6,10 @@
   const card = scene.parentNode, photo = scene.querySelector("img"), asks = [...scene.querySelectorAll(".in-asks li")], pause = card.querySelector(".in-pause");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Everything is in fractions of the photo. wet: where the shiny floor starts (2 = none). wheel, roll: see below.
+  // Everything is in fractions of the photo. wet: where the shiny floor starts (2 = none). wheel, roll: see below. flat: large plain neon areas, kept green when lit.
   const PHOTO = {
     hub: { wet: 0.91 },
+    services: { wet: 0.87, flat: true },
     healthcare: { wet: 2 },
     printing: { wet: 2, roll: true },
     gaming: { wet: 2, wheel: true },
@@ -34,7 +35,7 @@
       in vec2 p,a,b;out vec2 A,B;void main(){A=a;B=b;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0,1);}`;
     const frag = `#version 300 es
       precision highp float;in vec2 A,B;out vec4 o;
-      uniform sampler2D T;uniform float t,mixB,wet;uniform vec3 spot;uniform vec2 mouse;
+      uniform sampler2D T;uniform float t,mixB,wet,flatK;uniform vec3 spot;uniform vec2 mouse;
       const vec2 P=vec2(1.92,1.);
       float hash(vec2 v){return fract(sin(dot(v,vec2(12.9898,78.233)))*43758.5453);}
       // The roulette wheel. M: the camera that took the picture. A pixel is traced back to a radius and an angle on the wheel, and shows what stood there a moment ago.
@@ -75,6 +76,7 @@
         c+=near*(c*neon*.7+halo*vec3(.5,1.,.06)*.9);
         float s=exp(-pow(length((p-spot.xy)*P)/.40,4.));
         c*=mix(1.,mix(.34,1.16,s),spot.z);
+        c/=mix(1.,max(1.,c.g),flatK);
         return c;
       }
       void main(){vec3 c=look(A);if(mixB>0.)c=mix(c,look(B),mixB);o=vec4(c+(hash(gl_FragCoord.xy+t)-.5)*.012,1);}`;
@@ -115,7 +117,7 @@
       };
       disc.src = new URL("industry-hero-wheel.webp", photo.currentSrc || photo.src);
     }
-    gl.uniform1f(u("wet"), PHOTO.wet);
+    gl.uniform1f(u("wet"), PHOTO.wet); gl.uniform1f(u("flatK"), PHOTO.flat ? 1 : 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     [0, 1, 2].forEach((i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 2, gl.FLOAT, false, 24, i * 8); });
 
