@@ -7,7 +7,7 @@ from faq_art import scene
 BRAND = "Artiseon"
 DOMAIN = "https://[DOMAIN]"
 EMAIL = "[EMAIL]"
-PHONE = "[PHONE]"
+PHONE = "+91 91044 88859"
 BOOKING_URL = "[BOOKING URL]"
 FORM_ENDPOINT = "[FORM ENDPOINT]"
 
@@ -317,7 +317,7 @@ def footer():
       <div class="foot-brand">
         <img src="{IMG}/artiseon/logo-light-text.png" alt="{BRAND}" width="210" loading="lazy">
         <p>{BRAND} is an international search visibility and AI technology company headquartered in Vadodara, Gujarat, India. We help organisations improve discoverability through SEO, AEO, GEO and AI-enabled search operations, supported by complementary automation and technology services.</p>
-        <ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE}">{PHONE}</a></li><li>Vadodara, Gujarat, India</li></ul>
+        <ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a></li><li>Vadodara, Gujarat, India</li></ul>
       </div>
       <nav class="foot-links" aria-label="Footer">{cols}</nav>
     </div>
@@ -527,7 +527,7 @@ def contact_section(kind="contact", heading="Find out where your business is vis
     return f"""<section id="contact" class="wpr-contact-area mb--16"><div class="container"><div class="section-inner">
   <div class="left-content-area">
     <div class="get-in-touch"><p class="sub-title">CONTACT</p><div class="contact-copy"><h2 class="h4 contact-heading">{heading}</h2><p class="contact-body">{body}</p>
-      <ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE}">{PHONE}</a></li></ul></div></div>
+      <ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE.replace(" ", "")}">{PHONE}</a></li></ul></div></div>
     <div class="location-area"><p class="sub-title">HEADQUARTERS</p><ul>
       <li><h3 class="h4">Vadodara</h3><p>Gujarat, India<br>Headquarters</p></li>
       <li><h3 class="h4">International</h3><p>Engagements delivered remotely<br>through agreed communication and<br>project-management processes</p></li></ul></div>

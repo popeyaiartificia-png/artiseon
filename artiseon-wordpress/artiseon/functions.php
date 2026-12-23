@@ -25,7 +25,7 @@ add_action( 'after_setup_theme', function () {
 // ---------------- Settings: Appearance > Customize > Artiseon details ----------------
 const ARTISEON_SETTINGS = array(
 	'email'     => array( 'Contact email shown on the site', '[EMAIL]', 'sanitize_text_field' ),
-	'phone'     => array( 'Phone number shown on the site', '[PHONE]', 'sanitize_text_field' ),
+	'phone'     => array( 'Phone number shown on the site', '+91 91044 88859', 'sanitize_text_field' ),
 	'booking'   => array( 'Booking calendar link (Book a Strategy Meeting page)', '[BOOKING URL]', 'esc_url_raw' ),
 	'recipient' => array( 'Send form enquiries to (empty = site admin email)', '', 'sanitize_email' ),
 );
@@ -52,9 +52,10 @@ function artiseon_render( $html ) {
 		$phone = artiseon_setting( 'phone' );
 		$map   = array(
 			'"/assets/'         => '"' . wp_make_link_relative( get_template_directory_uri() ) . '/assets/',
+			'href="/assets/'    => 'href="' . wp_make_link_relative( get_template_directory_uri() ) . '/assets/', // Longer than the next rule, so it wins.
 			'href="/'           => 'href="' . $home,
 			'href="//'          => 'href="//',
-			'tel:[PHONE]'       => 'tel:' . ( '[PHONE]' === $phone ? $phone : preg_replace( '/[^\d+]/', '', $phone ) ),
+			'tel:[PHONE]'       => 'tel:' . preg_replace( '/[^\d+]/', '', $phone ),
 			'[PHONE]'           => esc_html( $phone ),
 			'[EMAIL]'           => esc_html( artiseon_setting( 'email' ) ),
 			'[BOOKING URL]'     => esc_attr( artiseon_setting( 'booking' ) ),

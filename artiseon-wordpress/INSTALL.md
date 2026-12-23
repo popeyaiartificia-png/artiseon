@@ -12,7 +12,8 @@ Activation only adds pages that do not exist yet, but it does change the site ti
 
 Open **Appearance > Customize > Artiseon details** and fill in:
 
-- contact email and phone (until then the site shows `[EMAIL]` and `[PHONE]`)
+- contact email (until then the site shows `[EMAIL]`)
+- phone, only if it changes from +91 91044 88859
 - booking calendar link
 - the address that should receive form enquiries
 

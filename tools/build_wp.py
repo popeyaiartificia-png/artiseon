@@ -4,7 +4,7 @@ The PHP files in that folder are hand-written and are not touched."""
 import html, json, re, shutil, zipfile
 from html.parser import HTMLParser
 from pathlib import Path
-from layout import NAV, NAV_DESC, FOOTER_COLS
+from layout import NAV, NAV_DESC, FOOTER_COLS, PHONE
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE, OUT = ROOT / "artiseon-website", ROOT / "artiseon-wordpress"
@@ -62,6 +62,7 @@ def read(f):
     s = f.read_text(encoding="utf-8")
     grab = lambda p: html.unescape(re.search(p, s, re.S).group(1))
     main = s[s.index('<main id="main">') + len('<main id="main">'):s.rindex("</main>")].strip("\n")
+    main = main.replace(PHONE.replace(" ", ""), "[PHONE]").replace(PHONE, "[PHONE]")  # The theme fills it in from its Customizer setting.
     return {"title": grab(r"<title>(.*?)</title>"), "desc": grab(r'<meta name="description" content="(.*?)">'), "main": main,
             "schema": [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)], "raw": s}
 
