@@ -1,0 +1,2 @@
+/* Editor preview only: reveal animations never run there, so show the finished state. */
+.wow, .scaleIn { visibility: visible !important; opacity: 1 !important; transform: none !important; animation: none !important; }
