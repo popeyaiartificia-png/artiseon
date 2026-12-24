@@ -257,16 +257,10 @@ def beyond():
 
 def half_price():
     """Top of the pricing section. The invoice repeats what the visitor types; artiseon.js cuts it and shows the half price once the form is sent."""
-    pixels = "".join(f'<rect class="{c}" x="{x * 34}" y="{y * 34}" width="34" height="34"/>' for c, x, y in
-                     [("dk", 1, 0), ("lt", 2, 0), ("ink", 3, 0), ("dk", 3, 1), ("lt", 2, 1), ("lt", 3, 2)])
-    rows = "".join(f'<i style="--a:{x}%;--b:{y}%"></i>' for x, y in [(46, 18), (34, 14), (52, 20)])
-    return f"""<div class="hp-offer"><div class="hp-copy"><svg class="hp-px" viewBox="0 0 136 102" aria-hidden="true">{pixels}</svg>
+    return f"""<div class="hp-offer"><div class="hp-copy">{HP_PIXELS}
     <p class="sub-title">HALF-PRICE OFFER</p><h2>Show us what you pay now. Pay us half.</h2>
     <p class="hp-lead">Send your monthly search spend with proof. We check it, then charge you half.</p>
-    <div class="hp-bill" aria-hidden="true">
-      <div class="hp-full"><p class="hp-head"><b>Invoice</b><span>Every month</span></p>{rows}<p class="hp-sum"><span>You pay now</span><strong>100%</strong></p><em class="hp-stamp">Proof attached</em></div>
-      <div class="hp-cut"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M20 4 8.1 15.9"/></svg></div>
-      <div class="hp-half"><p class="hp-sum"><span>You pay us</span><strong>50%</strong></p></div></div></div>
+    {HP_BILL}</div>
   <div class="enq-form"><ol class="hp-steps"><li>Spend</li><li>Proof</li><li>Half price</li></ol>{form("half")}</div></div>"""
 
 

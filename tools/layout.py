@@ -333,6 +333,7 @@ def footer():
   </div></div>
 </footer>
 <button id="goTop" class="show" aria-label="Back to top"><span class="border-progress" style="--progress-angle: 360deg;"></span><span class="ic-wrap"><span class="icon"><i class="fa-sharp fa-regular fa-arrow-up-long"></i></span></span></button>
+{offer_popup()}
 {js}
 </body>
 </html>
@@ -452,6 +453,33 @@ SERVICE_OPTS = ["SEO", "AEO", "GEO", "AI search visibility", "LLM ads", "Technic
 ROUTE_OPTS = ["Free Visibility Audit", "Comprehensive Paid Audit", "Managed AI Search Programme", "Dedicated Manager Programme",
               "Enterprise and Multi-location Programme", "Not sure yet"]
 CURRENCY_OPTS = ["INR", "USD", "GBP", "EUR", "AED", "AUD", "CAD", "SGD"]
+
+
+# ---------------- half-price offer: shared by the section (home.half_price) and the popup ----------------
+HP_PIXELS = '<svg class="hp-px" viewBox="0 0 136 102" aria-hidden="true">' + "".join(
+    f'<rect class="{c}" x="{x * 34}" y="{y * 34}" width="34" height="34"/>' for c, x, y in
+    [("dk", 1, 0), ("lt", 2, 0), ("ink", 3, 0), ("dk", 3, 1), ("lt", 2, 1), ("lt", 3, 2)]) + "</svg>"
+HP_SCISSORS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M20 4 8.1 15.9"/></svg>'
+_rows = "".join(f'<i style="--a:{x}%;--b:{y}%"></i>' for x, y in [(46, 18), (34, 14), (52, 20)])
+HP_BILL = f"""<div class="hp-bill" aria-hidden="true">
+      <div class="hp-full"><p class="hp-head"><b>Invoice</b><span>Every month</span></p>{_rows}<p class="hp-sum"><span>You pay now</span><strong>100%</strong></p><em class="hp-stamp">Proof attached</em></div>
+      <div class="hp-cut">{HP_SCISSORS}</div>
+      <div class="hp-half"><p class="hp-sum"><span>You pay us</span><strong>50%</strong></p></div></div>"""
+
+
+def offer_popup():
+    """On every page: the tab that opens the popup, and the popup. artiseon.js opens it and carries the amount to the offer form.
+    build_wp.py saves this same markup for the theme's footer.php."""
+    return f"""<button type="button" class="hp-tab" aria-haspopup="dialog" hidden>{HP_SCISSORS}Pay half</button>
+<dialog class="hp-pop" aria-labelledby="hp-pop-title"><div class="hp-copy">{HP_PIXELS}
+  <div class="hp-ask"><p class="sub-title">HALF-PRICE OFFER</p><h2 id="hp-pop-title" tabindex="-1" autofocus>Show us what you pay now. Pay us half.</h2>
+    <p class="hp-lead">Send your monthly search spend with proof. We check it, then charge you half.</p>
+    <label for="pop-spend">What do you pay a month now?</label>
+    <div class="hp-amount"><input type="number" id="pop-spend" min="1" max="1000000000" step="0.01" inputmode="decimal" placeholder="e.g. 2000">
+      <select id="pop-currency" aria-label="Currency"><option value="">Currency</option>{"".join(f"<option>{c}</option>" for c in CURRENCY_OPTS)}</select></div>
+    <a class="hp-go" href="/pricing/#half-price">Get my half price</a></div>
+  {HP_BILL}
+  <button type="button" class="hp-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></dialog>"""
 
 
 def _field(label, name, kind="text", req=True, opts=None, ph="", full=False, pre="f-", attrs=""):

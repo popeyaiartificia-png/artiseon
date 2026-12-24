@@ -22,6 +22,7 @@
   </div></div>
 </footer>
 <button id="goTop" class="show" aria-label="Back to top"><span class="border-progress" style="--progress-angle: 360deg;"></span><span class="ic-wrap"><span class="icon"><i class="fa-sharp fa-regular fa-arrow-up-long"></i></span></span></button>
+<?php readfile( __DIR__ . '/content/offer-popup.html' ); ?>
 <?php echo artiseon_render( ob_get_clean() ); wp_footer(); ?>
 </body>
 </html>

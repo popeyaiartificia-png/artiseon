@@ -6,6 +6,7 @@
   if (!track) return;
   const frame = track.querySelector(".hw-frame"), canvas = track.querySelector("canvas");
   const steps = [...track.querySelectorAll(".hw-step")], rail = [...track.querySelectorAll(".hw-rail span")];
+  const work = steps.map((el) => [...el.querySelectorAll("ul")].map((ul) => [...ul.children]));
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
   if (!gl) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -213,8 +214,8 @@
     pose(s, time);
     const W = canvas.width, H = canvas.height, cw = canvas.clientWidth, ch = canvas.clientHeight;
     // the part of the frame that belongs to the object: right of the text, or above it on narrow screens
-    const tall = cw < 992 && !(ch < 520 && cw >= 560);
-    const box = tall ? { x: 0, y: 0, w: cw, h: Math.max(ch * 0.4, steps[0].parentNode.offsetTop) } : { x: cw * 0.38, y: 0, w: cw * 0.62, h: ch - 40 };
+    const text = steps[0].parentNode, tall = text.offsetWidth > cw * 0.6;
+    const box = tall ? { x: 0, y: 0, w: cw, h: Math.max(ch * 0.3, text.offsetTop) } : { x: cw * 0.38, y: 0, w: cw * 0.62, h: ch - 40 };
     const [, yaw0, pitch0, view, ty] = camera(s);
     const yaw = yaw0 + tilt[0] * 0.16 + Math.sin(time * 0.25) * 0.03, pitch = pitch0 + tilt[1] * 0.07;
     const FOV = Math.tan(0.24), dist = view / 2 / FOV, eye = [Math.sin(yaw) * Math.cos(pitch) * dist, ty + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist];
@@ -284,6 +285,8 @@
     const step = Math.min(2, Math.floor(goal + 0.02));
     steps.forEach((el, i) => el.classList.toggle("on", i === step));
     rail.forEach((el, i) => { el.classList.toggle("on", i === step); el.firstChild.style.setProperty("--f", clamp(goal - i).toFixed(3)); });
+    // the work lists tick down their rows in time with the scene
+    work.forEach((lists, i) => { const done = still.matches ? 1 : (goal - i - 0.04) / 0.74; lists.forEach((l) => l.forEach((el, k) => el.classList.toggle("lit", done > k / l.length))); });
     if (still.matches) { // three still pictures, redrawn only when the step or size changes
       const key = [step, canvas.clientWidth, canvas.clientHeight].join();
       if (key !== shown) draw([0.84, 1.97, 3][step], 0);

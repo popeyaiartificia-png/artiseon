@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const half = spend && artMoney(spend.value / 2, currency.value);
         form.reset();
         show(true, half && msg.dataset.success.replace("{half}", half));
-        if (half) form.dispatchEvent(new CustomEvent("art:half", { detail: half }));
+        if (half) form.dispatchEvent(new CustomEvent("art:half", { detail: half, bubbles: true }));
       } catch {
         show(false);
       }
@@ -41,14 +41,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// Half-price offer: the invoice follows the form. The scissors cut it when it scrolls into view, and again when the price is revealed.
+// Half-price offer: the invoice follows the form. The section pops up as it scrolls into view. The scissors cut the invoice each time it is seen or hovered, and when the price is revealed.
+const artWrite = (el, text) => { el.textContent = text; el.style.setProperty("--n", text.length); }; // --n: long amounts shrink to fit
 document.addEventListener("DOMContentLoaded", () => {
   const offer = document.querySelector(".hp-offer");
   if (!offer) return;
   const form = offer.querySelector("form"), bill = offer.querySelector(".hp-bill"), drop = offer.querySelector(".hp-drop");
   const [full, half] = bill.querySelectorAll("strong"), steps = offer.querySelectorAll(".hp-steps li"), file = drop.querySelector("b");
   const { spend, currency, proof } = form.elements;
-  const write = (el, text) => { el.textContent = text; el.style.setProperty("--n", text.length); }; // --n: long amounts shrink to fit
   const setFile = () => {
     const name = proof.files[0]?.name;
     file.textContent = name || file.dataset.empty;
@@ -60,19 +60,78 @@ document.addEventListener("DOMContentLoaded", () => {
     e.target.removeAttribute("aria-invalid"); // being corrected: drop the old error
     form.querySelector(".form-messages").textContent = "";
     const amount = spend.value && spend.checkValidity(), attached = setFile();
-    write(full, amount ? artMoney(spend.value, currency.value) : "100%");
-    write(half, "50%");
+    artWrite(full, amount ? artMoney(spend.value, currency.value) : "100%");
+    artWrite(half, "50%");
     bill.classList.toggle("proof", attached);
     [amount && currency.value, attached, false].forEach((on, i) => steps[i].classList.toggle("on", !!on));
   });
   form.addEventListener("art:half", (e) => {
     setFile();
-    bill.classList.add("cue");
-    setTimeout(() => { write(half, e.detail); steps[2].classList.add("on"); bill.classList.remove("cue"); }, 500);
+    cut(() => { artWrite(half, e.detail); steps[2].classList.add("on"); });
   });
-  bill.classList.add("cue");
-  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); bill.classList.remove("cue"); } }, { threshold: 0.6 });
-  seen.observe(bill);
+  const cut = (then) => { bill.classList.add("cue"); setTimeout(() => { then?.(); bill.classList.remove("cue"); }, 500); };
+  bill.addEventListener("pointerenter", () => cut());
+  new IntersectionObserver(([e]) => bill.classList.toggle("cue", !e.isIntersecting), { threshold: 0.6 }).observe(bill);
+  offer.classList.add("cue");
+  const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); offer.classList.remove("cue"); } }, { threshold: 0.15 });
+  seen.observe(offer);
+  const carried = sessionStorage.getItem("art-spend"); // typed in the popup on another page
+  if (carried) {
+    sessionStorage.removeItem("art-spend");
+    [spend.value, currency.value] = carried.split("|");
+    form.dispatchEvent(new Event("input"));
+  }
+});
+
+// Half-price popup (markup: offer_popup() in tools/layout.py). It opens by itself once a day; the "Pay half" tab opens it any time.
+const ART_POP_AFTER = 6000, ART_POP_EVERY = 864e5; // ms: wait on the page, then rest between two automatic openings
+document.addEventListener("DOMContentLoaded", () => {
+  const pop = document.querySelector(".hp-pop"), tab = document.querySelector(".hp-tab"), offer = document.querySelector(".hp-offer");
+  if (!pop) return;
+  const bill = pop.querySelector(".hp-bill"), go = pop.querySelector(".hp-go"), [spend, currency] = pop.querySelectorAll("input, select");
+  let offerSeen = false;
+  const setTab = () => (tab.hidden = pop.open || offerSeen);
+  const open = () => {
+    if (pop.open) return;
+    localStorage.setItem("art-offer", Date.now());
+    bill.classList.add("cue");
+    // Phones get a sheet that leaves the page usable: search engines mark down mobile popups that block it.
+    matchMedia("(max-width: 767px)").matches ? pop.show() : pop.showModal();
+    setTab();
+    setTimeout(() => bill.classList.remove("cue"), 300);
+  };
+  tab.addEventListener("click", open);
+  pop.addEventListener("close", setTab);
+  pop.addEventListener("wheel", (e) => e.stopPropagation(), { passive: true }); // smoothscroll.js would scroll the page behind
+  pop.addEventListener("click", (e) => { if (e.target === pop || e.target.closest(".hp-close")) pop.close(); }); // the dialog itself is only hit on its backdrop
+  pop.addEventListener("input", () => artWrite(bill.querySelector("strong"), spend.value && spend.checkValidity() ? artMoney(spend.value, currency.value) : "100%"));
+  spend.addEventListener("keydown", (e) => { if (e.key === "Enter") go.click(); });
+  go.addEventListener("click", (e) => {
+    if (!offer) return sessionStorage.setItem("art-spend", `${spend.value}|${currency.value}`);
+    e.preventDefault();
+    pop.close();
+    const form = offer.querySelector("form");
+    if (spend.value) form.elements.spend.value = spend.value;
+    if (currency.value) form.elements.currency.value = currency.value;
+    form.dispatchEvent(new Event("input"));
+    offer.parentElement.scrollIntoView(); // not the offer: it is still shifted by its entrance
+    form.elements.name.focus({ preventScroll: true });
+  });
+  if (offer) {
+    new IntersectionObserver(([e]) => { offerSeen = e.isIntersecting; setTab(); }).observe(offer);
+    offer.addEventListener("art:half", () => localStorage.setItem("art-offer", Infinity)); // sent: never open by itself again
+  }
+  setTab();
+
+  // The pricing page opens with this offer already.
+  if (document.getElementById("half-price") || Date.now() - localStorage.getItem("art-offer") < ART_POP_EVERY) return;
+  const inView = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+  const timer = setInterval(() => {
+    if (pop.open || Date.now() - localStorage.getItem("art-offer") < ART_POP_EVERY) return clearInterval(timer);
+    // Never over a form, a field or a page in the background: try again later.
+    if (document.hidden || document.activeElement.matches("input, select, textarea") || [...document.querySelectorAll(".artiseon-form")].some(inView)) return;
+    open();
+  }, ART_POP_AFTER);
 });
 
 // Pricing page: "Enquire About This Option" sets the enquiry form to the option picked in that card.

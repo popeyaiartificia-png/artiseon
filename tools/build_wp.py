@@ -4,7 +4,7 @@ The PHP files in that folder are hand-written and are not touched."""
 import html, json, re, shutil, zipfile
 from html.parser import HTMLParser
 from pathlib import Path
-from layout import NAV, NAV_DESC, FOOTER_COLS, PHONE
+from layout import NAV, NAV_DESC, FOOTER_COLS, PHONE, offer_popup
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE, OUT = ROOT / "artiseon-website", ROOT / "artiseon-wordpress"
@@ -119,6 +119,7 @@ def main():
     data = {"pages": pages(), "menus": menus()}
     (THEME / "content/site.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     (THEME / "content/404.html").write_text(read(SITE / "404.html")["main"], encoding="utf-8")
+    (THEME / "content/offer-popup.html").write_text(offer_popup(), encoding="utf-8")  # printed by footer.php
     z = OUT / "artiseon-theme.zip"
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for f in sorted(THEME.rglob("*")):
