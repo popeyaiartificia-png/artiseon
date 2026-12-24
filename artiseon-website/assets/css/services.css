@@ -36,6 +36,16 @@
 .sv-row p { margin-top: 5px; font-size: 16px; line-height: 1.5; color: #4B5563; }
 .sv-row > i { font-size: 20px; color: var(--color-heading-1); }
 
+/* ---------- all services: four steps on one dark strip, a light running along its foot ---------- */
+.sv-way { --step: 3.5s; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; overflow: hidden; }
+.sv-way svg { display: block; width: 100%; height: auto; background: #0b0d0d; border-bottom: 2px solid #2f362c; }
+.sv-way li > div { padding: 24px 28px 0 0; }
+.sv-way h3 { font-size: 21px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; } .sv-way p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: #4B5563; }
+.sv-way .pg { fill: #151915; stroke: #4a5444; stroke-width: 1.5; } .sv-way .ln { stroke: #4a5444; stroke-width: 1.5; } .sv-way .off { fill: #59634f; }
+.sv-way :is(.lit, .hot, .pop, .fill) { fill: var(--color-primary); } .sv-way .fill { stroke: var(--color-primary); stroke-width: 2.5; } .sv-way .slot { fill: none; stroke: #59634f; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.sv-way .tick { fill: none; stroke: #0b0b0b; stroke-width: 5; } .sv-way .line { fill: none; stroke: var(--color-primary); stroke-width: 4; } .sv-way .area { fill: var(--color-primary); opacity: .14; }
+.sv-way .scan { opacity: 0; } .sv-way .beam { fill: var(--color-primary); opacity: .13; } .sv-way .edge { stroke: var(--color-primary); stroke-width: 2.5; }
+
 /* ---------- programmes ---------- */
 .sv-progs .section-inner { background: var(--art-ink); } .sv-progs :is(h2, h3) { color: #fff; } .sv-progs .sv-head p { color: #B4BAB6; }
 .sv-prog { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid #2c2c2c; }
@@ -51,7 +61,26 @@
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .sv-lead img { animation: sv-drift 16s ease-in-out infinite alternate; }
+  .sv-rows li { animation: sv-in .6s cubic-bezier(.22, 1, .36, 1) calc(var(--i) * .1s) backwards; } /* plays each time a tab opens the group */
+  /* Each step plays as the light passes under it, then stays finished until the light is back. The negative delay starts steps 2 to 4 finished. */
+  .sv-way :is(.scan, .lit, .pop, .sort, .fill, .line, .area) { transform-box: fill-box; animation: calc(var(--step) * 4) cubic-bezier(.22, 1, .36, 1) calc(var(--step) * (var(--i) - 4) + var(--d, 0s)) infinite; }
+  .sv-way .scan { animation-name: sv-scan; animation-timing-function: linear; } .sv-way .lit { animation-name: sv-lit; }
+  .sv-way .pop { transform-origin: center; animation-name: sv-pop; } .sv-way .late { animation-name: sv-late; } .sv-way .sort { animation-name: sv-sort; }
+  .sv-way .fill { transform-origin: left; animation-name: sv-fill; } .sv-way .line { stroke-dasharray: 1; animation-name: sv-line; } .sv-way .area { animation-name: sv-area; }
+  .sv-way::before { content: ""; position: absolute; left: 0; top: 0; width: 10%; height: 2px; margin-top: 18.75%; background: linear-gradient(90deg, #98ff0300, var(--color-primary)); animation: sv-run calc(var(--step) * 4) linear infinite; } /* 18.75%: the height of four 4:3 drawings side by side */
+  body:has(.in-pause[aria-pressed="true"]) .sv-way::before, body:has(.in-pause[aria-pressed="true"]) .sv-way * { animation-play-state: paused; } /* the hero's pause button stops this too */
 }
+@keyframes sv-in { from { opacity: 0; transform: translateY(24px); } }
+@keyframes sv-run { from { transform: translateX(-50%); } to { transform: translateX(950%); } }
+@keyframes sv-scan { 0% { opacity: 0; transform: none; } 2%, 15% { opacity: 1; } 17%, 100% { opacity: 0; transform: translateY(134px); } }
+@keyframes sv-lit { 0%, 100% { fill: #59634f; } 3%, 97% { fill: var(--color-primary); } }
+@keyframes sv-pop { 0%, 100% { transform: scale(0); } 5%, 97% { transform: none; } }
+@keyframes sv-sort { 0%, 4%, 100% { transform: translateY(var(--y)); } 12%, 95% { transform: none; } }
+/* late and fill start well after their step does, so they clear early: gone before the light is back */
+@keyframes sv-late { 0%, 86%, 100% { transform: scale(0); } 5%, 83% { transform: none; } }
+@keyframes sv-fill { 0%, 86%, 100% { transform: scaleX(0); } 6%, 83% { transform: none; } }
+@keyframes sv-line { 0% { stroke-dashoffset: 1; opacity: 1; } 16%, 97% { stroke-dashoffset: 0; opacity: 1; } 99.9% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 1; opacity: 0; } }
+@keyframes sv-area { 0%, 8%, 100% { opacity: 0; } 18%, 97% { opacity: .14; } }
 @keyframes sv-drift { from { transform: scale(1.01); } to { transform: scale(1.09) translateX(-1.5%); } }
 
 /* ---------- smaller screens ---------- */
@@ -62,9 +91,11 @@
 }
 @media (max-width: 899px) {
   .sv-head { grid-template-columns: minmax(0, 1fr); gap: 12px; } .sv-cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .sv-rows { grid-template-rows: none; } .sv-group .sv-lead { min-height: 400px; } .sv-row { padding: 16px 0; }
+  .sv-way { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; } .sv-way::before { display: none; } .sv-way li > div { padding: 18px 0 0; }
 }
 @media (max-width: 575px) {
   .sv-group .section-inner { padding: 40px 18px; } .sv-head { margin-bottom: 24px; } .sv-group .sv-lead { min-height: 370px; } .sv-lead::after { background: linear-gradient(#0b0d0d00 18%, #0b0d0de0 56%, #0b0d0df2); } .sv-copy { padding: 22px 20px; } .sv-copy h3 { font-size: 23px; } .sv-copy p { font-size: 16px; }
   .sv-row { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: start; } .sv-row h3 { font-size: 19px; }
+  .sv-way { grid-template-columns: minmax(0, 1fr); gap: 20px; } .sv-way li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; align-items: start; } .sv-way li > div { padding: 0; } .sv-way h3 { font-size: 19px; }
   .sv-prog { grid-template-columns: minmax(0, 1fr); } .sv-prog > li { padding: 24px 0 18px; border-left: 0; } .sv-prog > li + li { border-top: 1px solid #2c2c2c; }
 }

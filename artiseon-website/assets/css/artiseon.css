@@ -1331,8 +1331,9 @@ html:has(.hp-pop:modal) { overflow: hidden; scrollbar-gutter: stable; } /* the g
 .wpr-marquee-area .section-inner .title span { margin: 0 .42em; }
 .wpr-marquee-area .section-inner .title img { height: .4em; width: auto; }
 
-/* Services page tabs: the picked group shows alone, right under the tab bar. #programmes and no hash show everything. (Here, not in services.css: WordPress versions this file by its date, so no stale copies.) */
+/* Services page tabs: the picked panel shows alone, right under the tab bar. Any other hash, or none, shows "All services" (.sv-all); a WordPress page imported before that panel existed shows every group. (Here, not in services.css: WordPress versions this file by its date, so no stale copies.) */
 body:has(.sv-group:not(.sv-progs):target) .sv-group:not(:target, .sv-progs) { display: none; }
+.sv-all ~ .sv-group:not(:target, .sv-progs) { display: none; }
 .sv-group:not(.sv-progs) { scroll-margin-top: 90px; }
 
 /* ---------- phones and tablets: every rule below is capped at 991px, so desktop never sees it ---------- */

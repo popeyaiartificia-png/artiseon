@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     form.querySelector(".form-messages").textContent = "";
     const amount = spend.value && spend.checkValidity(), attached = setFile();
     artWrite(full, amount ? artMoney(spend.value, currency.value) : "100%");
-    artWrite(half, "50%");
+    artWrite(half, "50% less");
     bill.classList.toggle("proof", attached);
     [amount && currency.value, attached, false].forEach((on, i) => steps[i].classList.toggle("on", !!on));
   });

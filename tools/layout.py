@@ -465,7 +465,7 @@ _rows = "".join(f'<i style="--a:{x}%;--b:{y}%"></i>' for x, y in [(46, 18), (34,
 HP_BILL = f"""<div class="hp-bill" aria-hidden="true">
       <div class="hp-full"><p class="hp-head"><b>Invoice</b><span>Every month</span></p>{_rows}<p class="hp-sum"><span>You pay now</span><strong>100%</strong></p><em class="hp-stamp">Proof attached</em></div>
       <div class="hp-cut">{HP_SCISSORS}</div>
-      <div class="hp-half"><p class="hp-sum"><span>You pay us</span><strong>50%</strong></p></div></div>"""
+      <div class="hp-half"><p class="hp-sum"><span>You pay us</span><strong style="--n:8">50% less</strong></p></div></div>"""
 
 
 def offer_popup():
