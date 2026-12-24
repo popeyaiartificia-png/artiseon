@@ -1,0 +1,26 @@
+name: Deploy theme to artiseon.com
+
+on:
+  push:
+    branches: [main]
+    paths: ["artiseon-wordpress/artiseon/**"]
+  workflow_dispatch: # The "Run workflow" button
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/deploy.py
+        env:
+          HOSTINGER_API_KEY: ${{ secrets.HOSTINGER_API_KEY }}
