@@ -297,7 +297,7 @@ def build():
                "description": "International search visibility and AI technology company delivering SEO, AEO, GEO and agentic AI search operations. Headquartered in Vadodara, Gujarat, India.",
                "address": {"@type": "PostalAddress", "addressLocality": "Vadodara", "addressRegion": "Gujarat", "addressCountry": "IN"}},
               {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": DOMAIN + "/"}]
-    body = (hero() + partners() + showcase() + how_it_works() + enquiry() + shift() + stat_strip() + visuals.hub() +
+    body = (hero() + partners() + showcase() + how_it_works() + enquiry() + shift() + visuals.hub() +
             marquee() + industries() + ways_to_work(half_price()) +
             faq(FAQ_GENERAL[:7], schema_out=schema))
     return page("/", f"{BRAND} | International SEO, AEO, GEO & AI Search Growth",
