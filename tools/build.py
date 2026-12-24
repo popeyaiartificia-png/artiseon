@@ -5,6 +5,7 @@ from data import *
 import home, industries, industry_pages, platform_pages, pricing_page, services_page
 import visuals
 from industries import INDUSTRIES
+from legal_pages import COOKIES, PRIVACY
 
 OUT = Path(__file__).resolve().parent.parent / "artiseon-website"
 PAGES = {}
@@ -242,16 +243,15 @@ def contact():
 
 
 def legal():
-    pages = [
-        ("/privacy-policy/", "Privacy Policy", ["Personal data collected through forms, booking tools, analytics and communications", "Purposes and lawful basis", "Processors and integrations", "Retention", "Security", "International transfers", "Data subject rights", "Cookies", "Contact details", "Jurisdiction-specific requirements"]),
-        ("/cookie-policy/", "Cookie Policy", ["Cookies and tracking technologies actually used", "Their purposes", "Consent controls", "Preference management"]),
-    ]
-    for url, name, heads in pages:
+    for url, name, desc, lead, text in [
+        ("/privacy-policy/", "Privacy Policy", f"How {BRAND} collects, uses, shares and protects the personal data you send through this website, and how to use your privacy rights.",
+         "What we collect, why we collect it and the choices you have.", PRIVACY),
+        ("/cookie-policy/", "Cookie Policy", f"What the {BRAND} website stores in your browser, what each item does, how long it stays and how you can remove it.",
+         "What this website stores in your browser and how to remove it.", COOKIES),
+    ]:
         crumbs = [("Home", "/"), (name, url)]
-        secs = "".join(f'<h2 class="h6 second-font mt--40">{h}</h2><p class="desc">[To be completed after legal review for {BRAND}\'s actual entity, jurisdictions, data practices and services.]</p>' for h in heads)
-        add(url, f"{name} | {BRAND}", f"{BRAND} {name.lower()}.",
-            breadcrumb_banner(name, "Legal text must be reviewed for the company's actual entity, jurisdictions, data practices and services before publication.", crumbs) +
-            plain_section("LEGAL", name, secs), crumbs=crumbs)
+        add(url, f"{name} | {BRAND}", desc,
+            breadcrumb_banner(name, lead, crumbs) + plain_section("LEGAL", f"{BRAND} {name}", text), crumbs=crumbs)
     crumbs = [("Home", "/"), ("Disclaimers", "/disclaimers/")]
     add("/disclaimers/", f"Regulated-sector and Results Disclaimers | {BRAND}", "Healthcare, gaming and results disclaimers.",
         breadcrumb_banner("Regulated-sector disclaimers", "Healthcare, gaming and results disclaimers that apply across this website.", crumbs) +

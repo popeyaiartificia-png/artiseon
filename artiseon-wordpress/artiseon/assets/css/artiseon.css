@@ -826,6 +826,20 @@ html:has(.hp-pop:modal) { overflow: hidden; scrollbar-gutter: stable; } /* the g
 .art-table { width: 100%; border-collapse: collapse; }
 .art-table th, .art-table td { border: 1px solid var(--color-border); padding: 16px 18px; text-align: left; vertical-align: top; }
 .art-table thead th { background: var(--art-ink); color: #fff; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.art-legal > * { max-width: 860px; }
+.art-legal a { color: var(--color-heading-1); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.art-legal .art-table { font-size: 16px; line-height: 1.5; }
+.art-legal .art-table tbody th { color: var(--color-heading-1); font-weight: 600; text-transform: none; }
+.art-legal .table-wrap { margin-bottom: 20px; }
+.art-legal ul { padding-left: 22px !important; } .art-legal li { list-style: disc !important; } /* style.css resets both with !important */
+@media (max-width: 767px) { /* one card per row, so nothing is hidden off to the side */
+  .art-legal .art-table thead { position: absolute; clip-path: inset(50%); }
+  .art-legal .art-table :is(tbody, tr, th, td) { display: block; }
+  .art-legal .art-table tr { margin-bottom: 12px; border: 1px solid var(--color-border); }
+  .art-legal .art-table :is(tbody th, td) { padding: 12px 16px; border: 0; }
+  .art-legal .art-table td { padding-top: 0; }
+  .art-legal .art-table td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--color-heading-1); }
+}
 .art-table tbody th a { color: var(--color-heading-1); border-bottom: 2px solid var(--color-primary); }
 
 /* ---------- platform agents ---------- */

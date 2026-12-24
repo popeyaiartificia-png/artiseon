@@ -19,7 +19,7 @@ Open **Appearance > Customize > Artiseon details** and fill in:
 
 Then send yourself a test enquiry. If the email does not arrive, install an SMTP plugin. The enquiry is still saved in WordPress.
 
-The Privacy Policy, Terms and Cookie Policy pages still contain "To be completed after legal review".
+The Privacy Policy and Cookie Policy describe the site as it ships: no analytics, no advertising tags, no visitor cookies. Update both pages before you add any of those, a booking tool or a new form. Have a lawyer review them, and add the registered company name and address. There is no Terms page.
 
 ## Where to change things
 

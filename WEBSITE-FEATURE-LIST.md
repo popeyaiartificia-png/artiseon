@@ -136,9 +136,9 @@ The check read the page text and code. It was not a click-through test in a brow
 
 | # | Feature | Source | Status | Note |
 |---|---|---|---|---|
-| L1 | Privacy policy | CM 18 | Partial | Headings only |
-| L2 | Terms | CM 18 | Partial | Headings only |
-| L3 | Cookie policy | CM 18 | Partial | Headings only |
+| L1 | Privacy policy | CM 18 | Done | Needs legal review, company name and address |
+| L2 | Terms | CM 18 | Missing | Page removed |
+| L3 | Cookie policy | CM 18 | Done | Needs legal review |
 | L4 | Healthcare, gaming and results disclaimers | CM 18 | Done | |
 | L5 | Cookie consent and preference controls | CM 17, 18 | Missing | |
 
