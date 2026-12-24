@@ -244,7 +244,6 @@ def contact():
 def legal():
     pages = [
         ("/privacy-policy/", "Privacy Policy", ["Personal data collected through forms, booking tools, analytics and communications", "Purposes and lawful basis", "Processors and integrations", "Retention", "Security", "International transfers", "Data subject rights", "Cookies", "Contact details", "Jurisdiction-specific requirements"]),
-        ("/terms/", "Terms", ["Service scope", "Proposals and statements of work", "Payment terms", "Client responsibilities", "Approvals", "Third-party platform dependencies", "Intellectual property", "Confidentiality", "Liability", "Termination", "Governing law"]),
         ("/cookie-policy/", "Cookie Policy", ["Cookies and tracking technologies actually used", "Their purposes", "Consent controls", "Preference management"]),
     ]
     for url, name, heads in pages:

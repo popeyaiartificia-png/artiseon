@@ -327,7 +327,6 @@ def footer():
       <p>&copy; <span class="js-year">2026</span> {BRAND}. All Rights Reserved</p>
       <ul>
         <li><a href="/privacy-policy/">Privacy Policy</a></li>
-        <li><a href="/terms/">Terms</a></li>
         <li><a href="/cookie-policy/">Cookie Policy</a></li>
         <li><a href="/disclaimers/">Regulated-sector Disclaimers</a></li>
       </ul>
@@ -461,7 +460,7 @@ CURRENCY_OPTS = ["INR", "USD", "GBP", "EUR", "AED", "AUD", "CAD", "SGD"]
 HP_PIXELS = '<svg class="hp-px" viewBox="0 0 136 102" aria-hidden="true">' + "".join(
     f'<rect class="{c}" x="{x * 34}" y="{y * 34}" width="34" height="34"/>' for c, x, y in
     [("dk", 1, 0), ("lt", 2, 0), ("ink", 3, 0), ("dk", 3, 1), ("lt", 2, 1), ("lt", 3, 2)]) + "</svg>"
-HP_TERMS = '<p class="hp-terms">*<a href="/terms/">Terms and conditions</a> apply.</p>'  # wherever the 50% is a headline
+HP_TERMS = '<p class="hp-terms">*Terms and Conditions Applied.</p>'  # wherever the 50% is a headline
 HP_SCISSORS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M20 4 8.1 15.9"/></svg>'
 _rows = "".join(f'<i style="--a:{x}%;--b:{y}%"></i>' for x, y in [(46, 18), (34, 14), (52, 20)])
 HP_BILL = f"""<div class="hp-bill" aria-hidden="true">
