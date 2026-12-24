@@ -265,7 +265,7 @@ def half_price():
 
 
 def ways_to_work(offer="", enquire=False):
-    """Other pages reuse this section; only the homepage passes the half-price offer. enquire (pricing page): bespoke options lead to the enquiry form below, which artiseon.js sets to the chosen option. Two cards, two options each. The radios pick which option's inclusions and button show (CSS only: art-ways in artiseon.css)."""
+    """Other pages reuse this section; only the homepage passes the half-price offer. enquire (pricing page): bespoke options say "Enquire" and link to their full scope. artiseon.js sends every one of these buttons to the form on /contact/ with the option picked. Two cards, two options each. The radios pick which option's inclusions and button show (CSS only: art-ways in artiseon.css)."""
     def act(r, dark):
         ask = enquire and r["price"] == "Bespoke"
         return ((f'<a class="wy-more" href="{r["url"]}">See the full scope</a>' if ask else "") +

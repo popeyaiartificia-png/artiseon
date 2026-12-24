@@ -134,10 +134,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }, ART_POP_AFTER);
 });
 
-// Pricing page: "Enquire About This Option" sets the enquiry form to the option picked in that card.
-document.addEventListener("click", (e) => {
-  const link = e.target.closest('.wy-panel a[href="#enquiry"]');
-  if (link) document.querySelector('#enquiry [name="route"]').value = link.closest(".wy-card").querySelector("label:has(:checked) .name").textContent;
+// Every audit, plan and meeting button opens the common enquiry form on /contact/, with that option already picked in it.
+// Menus, "See the full scope" and links inside articles still open the pages themselves. Values: ROUTE_OPTS in tools/layout.py.
+const ART_ROUTES = {
+  "free-visibility-audit": "Free Visibility Audit",
+  "comprehensive-search-audit": "Comprehensive Paid Audit",
+  "managed-ai-search-growth": "Managed AI Search Programme",
+  "dedicated-search-growth-management": "Dedicated Manager Programme",
+  "book-a-strategy-meeting": "",
+  "technology-and-automation": "",
+};
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("a[href]:not(nav a, .pf-links a, .wy-more, .art-post a)").forEach((a) => {
+    // The pricing cards' own button is "#enquiry": the full scope link beside it says which option it is for.
+    const to = a.matches('.wy-panel [href="#enquiry"]') ? a.previousElementSibling : a;
+    const page = to.pathname.split("/").at(-2);
+    if (!(page in ART_ROUTES) || (to.hash && to.hash !== "#contact")) return;
+    const route = /automation project/i.test(a.textContent) ? "" : ART_ROUTES[page];
+    a.href = to.pathname.replace(/[^/]+\/$/, "contact/") + (route && "?route=" + encodeURIComponent(route)) + "#contact";
+  });
+  const route = new URLSearchParams(location.search).get("route");
+  const select = document.querySelector('#contact [name="route"]');
+  if (route && select) select.value = route; // not one of the options: stays on "Select…"
 });
 
 // AI visibility showcase: one tooltip for every chart mark. The same values are in each card's table.
