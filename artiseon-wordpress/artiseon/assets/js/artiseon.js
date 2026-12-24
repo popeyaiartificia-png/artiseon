@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const page = to.pathname.split("/").at(-2);
     if (!(page in ART_ROUTES) || (to.hash && to.hash !== "#contact")) return;
     const route = /automation project/i.test(a.textContent) ? "" : ART_ROUTES[page];
-    a.href = to.pathname.replace(/[^/]+\/$/, "contact/") + (route && "?route=" + encodeURIComponent(route)) + "#contact";
+    a.href = to.pathname.replace(/[^/]+\/[^/]*$/, "contact/") + (route && "?route=" + encodeURIComponent(route)) + "#f-name"; // the first field: on phones the form sits below the contact details
   });
   const route = new URLSearchParams(location.search).get("route");
   const select = document.querySelector('#contact [name="route"]');
