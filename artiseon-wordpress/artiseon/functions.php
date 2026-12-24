@@ -98,7 +98,7 @@ add_action( 'template_redirect', function () {
 add_filter( 'the_content', 'artiseon_render', 99 );
 
 // ---------------- Assets: same files, same order, same defer as the static site ----------------
-const ARTISEON_CSS = array( 'plugins/swiper.min', 'plugins/metismenu', 'vendor/bootstrap.min', 'vendor/animate', 'plugins/odometer', 'plugins/fontawesome.min', 'style', 'artiseon' );
+const ARTISEON_CSS = array( 'plugins/swiper.min', 'plugins/metismenu', 'vendor/bootstrap.min', 'vendor/animate', 'plugins/odometer', 'style', 'artiseon' );
 const ARTISEON_JS  = array( 'plugins/jquery.min', 'plugins/bootstrap.min', 'plugins/metismenu', 'vendor/jqueryui', 'vendor/waypoint', 'plugins/swiper', 'plugins/gsap.min', 'plugins/scrolltigger', 'plugins/smoothscroll', 'vendor/split-text', 'vendor/split-type', 'vendor/wow', 'vendor/text-plugin', 'plugins/odometer', 'main', 'artiseon' );
 
 add_action( 'wp_enqueue_scripts', function () {
@@ -119,6 +119,13 @@ add_action( 'wp_enqueue_scripts', function () {
 		}
 	}
 }, 100 );
+
+// The two text fonts start loading with the page, before the stylesheet that names them is read.
+add_action( 'wp_head', function () {
+	foreach ( array( 'urbanist', 'space-grotesk' ) as $f ) {
+		echo '<link rel="preload" href="' . esc_url( get_template_directory_uri() . "/assets/fonts/$f.woff2" ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	}
+}, 1 );
 
 // Things WordPress adds to every page that this site does not use.
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );

@@ -2,12 +2,32 @@
 /** First activation: create the pages, menus and settings from content/site.json. Runs once, never replaces your pages. */
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'after_switch_theme', 'artiseon_import' );
+// Not on after_switch_theme: every request that arrives while that hook runs would start it again. By 100 WordPress has
+// finished its own switch (99), which resets the menu locations.
+add_action( 'init', 'artiseon_import', 100 );
 
 function artiseon_import() {
-	if ( get_option( 'artiseon_imported' ) ) {
+	if ( get_option( 'artiseon_imported' ) || wp_installing() || is_customize_preview() ) {
 		return;
 	}
+	// One request at a time. If it dies half way, another one carries on after 5 minutes.
+	require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+	if ( ! WP_Upgrader::create_lock( 'artiseon_import', 5 * MINUTE_IN_SECONDS ) ) {
+		return;
+	}
+	wp_cache_delete( 'alloptions', 'options' ); // This request may have read its settings before another one finished the import.
+	wp_cache_delete( 'notoptions', 'options' );
+	if ( ! get_option( 'artiseon_imported' ) ) {
+		ignore_user_abort( true );
+		if ( function_exists( 'set_time_limit' ) ) { // Some hosts switch it off.
+			set_time_limit( 300 );
+		}
+		artiseon_import_site();
+	}
+	WP_Upgrader::release_lock( 'artiseon_import' );
+}
+
+function artiseon_import_site() {
 	$site = json_decode( file_get_contents( get_template_directory() . '/content/site.json' ), true );
 	if ( ! $site ) {
 		return;

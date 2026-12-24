@@ -5,8 +5,9 @@ plus SVG 'illustrative dashboard' charts drawn in code.
     python images.py import DIR     # crop+resize generated images named <key>.(png|jpg|jpeg|webp)
     python images.py brief          # write IMAGE-BRIEF.md
 """
-import sys, math
+import re, sys, math
 from pathlib import Path
+from xml.dom import minidom
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent / "artiseon-website"
@@ -514,7 +515,9 @@ def write_svgs():
     GEN.mkdir(parents=True, exist_ok=True)
     for name, fn in [("dash-visibility", svg_visibility), ("dash-technical", svg_technical),
                      ("dash-governance", svg_governance), ("dash-reporting", svg_reporting)]:
-        (GEN / f"{name}.svg").write_text(fn(), encoding="utf-8")
+        svg = re.sub(r"&(?!#?\w+;)", "&amp;", fn())  # labels are plain text: a bare & makes browsers reject the whole image
+        minidom.parseString(svg.encode())  # fails the build instead of shipping a broken image
+        (GEN / f"{name}.svg").write_text(svg, encoding="utf-8")
     print("svg dashboards written")
 
 

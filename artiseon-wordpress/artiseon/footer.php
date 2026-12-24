@@ -21,7 +21,7 @@
     </div>
   </div></div>
 </footer>
-<button id="goTop" class="show" aria-label="Back to top"><span class="border-progress" style="--progress-angle: 360deg;"></span><span class="ic-wrap"><span class="icon"><i class="fa-sharp fa-regular fa-arrow-up-long"></i></span></span></button>
+<button id="goTop" class="show" aria-label="Back to top"><span class="border-progress" style="--progress-angle: 360deg;"></span><span class="ic-wrap"><span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21V3M6 9l6-6 6 6"/></svg></span></span></button>
 <?php readfile( __DIR__ . '/content/offer-popup.html' ); ?>
 <?php echo artiseon_render( ob_get_clean() ); wp_footer(); ?>
 </body>

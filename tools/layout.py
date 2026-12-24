@@ -191,7 +191,8 @@ def img(key, alt, cls="", w=None, lazy=True):
 
 # ---------------- head / header / footer ----------------
 CSS = ["plugins/swiper.min.css", "plugins/metismenu.css", "vendor/bootstrap.min.css", "vendor/animate.css",
-       "plugins/odometer.css", "plugins/fontawesome.min.css", "style.css", "artiseon.css"]
+       "plugins/odometer.css", "style.css", "artiseon.css"]
+FONTS = ["urbanist", "space-grotesk"]  # preloaded on every page; functions.php has the same list
 JS = ["plugins/jquery.min.js", "plugins/bootstrap.min.js", "plugins/metismenu.js", "vendor/jqueryui.js",
       "vendor/waypoint.js", "plugins/swiper.js", "plugins/gsap.min.js", "plugins/scrolltigger.js",
       "plugins/smoothscroll.js", "vendor/split-text.js", "vendor/split-type.js", "vendor/wow.js",
@@ -206,6 +207,7 @@ def asset(path):
 
 def head(title, desc, path, schema, image="og-image"):
     css = "".join(f'<link rel="stylesheet" href="' + asset("css/" + c) + '">' for c in CSS)
+    fonts = "".join(f'<link rel="preload" href="{A}/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in FONTS)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schema)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -224,7 +226,7 @@ def head(title, desc, path, schema, image="og-image"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{IMG}/artiseon/favicon.png">
 <link rel="apple-touch-icon" href="{IMG}/artiseon/mascot.png">
-{css}
+{fonts}{css}
 {ld}
 </head>
 """
@@ -332,7 +334,7 @@ def footer():
     </div>
   </div></div>
 </footer>
-<button id="goTop" class="show" aria-label="Back to top"><span class="border-progress" style="--progress-angle: 360deg;"></span><span class="ic-wrap"><span class="icon"><i class="fa-sharp fa-regular fa-arrow-up-long"></i></span></span></button>
+<button id="goTop" class="show" aria-label="Back to top"><span class="border-progress" style="--progress-angle: 360deg;"></span><span class="ic-wrap"><span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21V3M6 9l6-6 6 6"/></svg></span></span></button>
 {offer_popup()}
 {js}
 </body>
