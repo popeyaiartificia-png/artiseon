@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// Half-price popup (markup: offer_popup() in tools/layout.py). It opens by itself once a day; the "Pay half" tab opens it any time.
+// Half-price popup (markup: offer_popup() in tools/layout.py). It opens by itself once a day; the "Cut costs by 50%" tab opens it any time.
 const ART_POP_AFTER = 6000, ART_POP_EVERY = 864e5; // ms: wait on the page, then rest between two automatic openings
 document.addEventListener("DOMContentLoaded", () => {
   const pop = document.querySelector(".hp-pop"), tab = document.querySelector(".hp-tab"), offer = document.querySelector(".hp-offer");

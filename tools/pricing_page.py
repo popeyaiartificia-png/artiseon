@@ -6,7 +6,7 @@ from data import WAYS
 import home
 
 URL = "/pricing/"
-TABS = [("#half-price", "Half-price offer", "You already pay for search"), ("#pricing", "Pricing", "Audits and managed programmes"),
+TABS = [("#half-price", "Cut costs by 50%", "You already pay for search"), ("#pricing", "Pricing", "Audits and managed programmes"),
         ("#enquiry", "Enquiry", "Ask before you choose")]
 
 
@@ -28,9 +28,9 @@ def hero():
   <div class="pf-frame square-dot"><div class="pf-card">
     <div class="pf-copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span aria-current="page">Pricing</span></nav>
-      <h1 id="hero-title">Whatever you spend on search, <em>we cut it by 50%.</em></h1>
-      <p class="pf-desc">Show us what you pay now and we charge you half. Not paying anyone yet? See our pricing, or send an enquiry.</p>
-      <div class="pf-acts"><a class="pf-go" href="#half-price">Get my half price</a><a href="#pricing">See pricing</a></div>
+      <h1 id="hero-title">Whatever you spend on search, <em>we cut it by 50%.*</em></h1>
+      <p class="pf-desc">Show us proof of what you pay now and we will cut it down. Not paying anyone yet? See our pricing, or send an enquiry.</p>
+      <div class="pf-acts"><a class="pf-go" href="#half-price">Cut my costs by 50%</a><a href="#pricing">See pricing</a></div>{HP_TERMS}
     </div>
     <div class="pf-stage">{block()}</div>
   </div>
@@ -44,6 +44,6 @@ def build():
             f'<section id="half-price" class="pr-offer mb--16"><div class="container"><div class="section-inner bg-white">{home.half_price()}</div></div></section>' +
             home.ways_to_work(enquire=True) +
             enquiry("Ask us about pricing", "Tell us which option you are considering and what you need from it. We agree the scope with you before you commit.", routes))
-    return {URL: page(URL, f"Pricing: Pay Half of Your Current Search Spend | {BRAND}",
+    return {URL: page(URL, f"Pricing: Cut Your Search Spend by 50% | {BRAND}",
                       "Show us what you spend on SEO, AEO or GEO now and we cut it by 50%. Compare our audits and managed programmes, or send a pricing enquiry.",
                       body, crumbs=[("Home", "/"), ("Pricing", URL)])}

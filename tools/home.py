@@ -258,10 +258,10 @@ def beyond():
 def half_price():
     """Top of the pricing section. The invoice repeats what the visitor types; artiseon.js cuts it and shows the half price once the form is sent."""
     return f"""<div class="hp-offer"><div class="hp-copy">{HP_PIXELS}
-    <p class="sub-title">HALF-PRICE OFFER</p><h2>Show us what you pay now. Pay us half.</h2>
-    <p class="hp-lead">Send your monthly search spend with proof. We check it, then charge you half.</p>
+    <p class="sub-title">COST-CUT OFFER</p><h2>Cut your search costs by 50%.*</h2>
+    <p class="hp-lead">Send us your monthly search spend with proof. We check it, then cut it down by 50%.</p>{HP_TERMS}
     {HP_BILL}</div>
-  <div class="enq-form"><ol class="hp-steps"><li>Spend</li><li>Proof</li><li>Half price</li></ol>{form("half")}</div></div>"""
+  <div class="enq-form"><ol class="hp-steps"><li>Spend</li><li>Proof</li><li>50% cut</li></ol>{form("half")}</div></div>"""
 
 
 def ways_to_work(offer="", enquire=False):

@@ -459,6 +459,7 @@ CURRENCY_OPTS = ["INR", "USD", "GBP", "EUR", "AED", "AUD", "CAD", "SGD"]
 HP_PIXELS = '<svg class="hp-px" viewBox="0 0 136 102" aria-hidden="true">' + "".join(
     f'<rect class="{c}" x="{x * 34}" y="{y * 34}" width="34" height="34"/>' for c, x, y in
     [("dk", 1, 0), ("lt", 2, 0), ("ink", 3, 0), ("dk", 3, 1), ("lt", 2, 1), ("lt", 3, 2)]) + "</svg>"
+HP_TERMS = '<p class="hp-terms">*<a href="/terms/">Terms and conditions</a> apply.</p>'  # wherever the 50% is a headline
 HP_SCISSORS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M20 4 8.1 15.9"/></svg>'
 _rows = "".join(f'<i style="--a:{x}%;--b:{y}%"></i>' for x, y in [(46, 18), (34, 14), (52, 20)])
 HP_BILL = f"""<div class="hp-bill" aria-hidden="true">
@@ -470,14 +471,14 @@ HP_BILL = f"""<div class="hp-bill" aria-hidden="true">
 def offer_popup():
     """On every page: the tab that opens the popup, and the popup. artiseon.js opens it and carries the amount to the offer form.
     build_wp.py saves this same markup for the theme's footer.php."""
-    return f"""<button type="button" class="hp-tab" aria-haspopup="dialog" hidden>{HP_SCISSORS}Pay half</button>
+    return f"""<button type="button" class="hp-tab" aria-haspopup="dialog" hidden>{HP_SCISSORS}Cut costs by 50%</button>
 <dialog class="hp-pop" aria-labelledby="hp-pop-title"><div class="hp-copy">{HP_PIXELS}
-  <div class="hp-ask"><p class="sub-title">HALF-PRICE OFFER</p><h2 id="hp-pop-title" tabindex="-1" autofocus>Show us what you pay now. Pay us half.</h2>
-    <p class="hp-lead">Send your monthly search spend with proof. We check it, then charge you half.</p>
+  <div class="hp-ask"><p class="sub-title">COST-CUT OFFER</p><h2 id="hp-pop-title" tabindex="-1" autofocus>Cut your search costs by 50%.*</h2>
+    <p class="hp-lead">Send us your monthly search spend with proof. We check it, then cut it down by 50%.</p>
     <label for="pop-spend">What do you pay a month now?</label>
     <div class="hp-amount"><input type="number" id="pop-spend" min="1" max="1000000000" step="0.01" inputmode="decimal" placeholder="e.g. 2000">
       <select id="pop-currency" aria-label="Currency"><option value="">Currency</option>{"".join(f"<option>{c}</option>" for c in CURRENCY_OPTS)}</select></div>
-    <a class="hp-go" href="/pricing/#half-price">Get my half price</a></div>
+    <a class="hp-go" href="/pricing/#half-price">Cut my costs by 50%</a>{HP_TERMS}</div>
   {HP_BILL}
   <button type="button" class="hp-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></dialog>"""
 
@@ -529,7 +530,7 @@ def form(kind="contact", routes=()):
     <p><b data-empty="Drop an invoice or receipt here, or choose a file">Drop an invoice or receipt here, or choose a file</b><span id="half-proof-hint">PDF, JPG, PNG or WebP, up to 5 MB</span></p>
     <input type="file" id="half-proof" name="proof" accept=".pdf,.jpg,.jpeg,.png,.webp" aria-describedby="half-proof-hint" required></div></div>"""]
         submit, consent = "Submit My Spend", "I agree that my details and proof may be used to check this request and contact me."
-        success = "Thank you. Your price is {half} a month, half of what you pay now. We will check your proof and contact you to confirm it."
+        success = "Thank you. We can cut your cost down by 50%, to {half} a month. We will check your proof and contact you to confirm it."
     else:
         fields = [_field("Full name", "name", ph="Your full name"), _field("Work email", "email", "email", ph="name@company.com"),
                   _field("Company", "company", ph="Company name"), _field("Website", "website", "url", ph="https://"),
