@@ -180,6 +180,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .art-hero-card:has(.art-hero-pause[aria-pressed="true"]) * { animation-play-state: paused; }
 }
 @keyframes art-hero-rise { from { opacity: 0; transform: translateY(26px); } }
+/* Phones: slide without the fade, so the hero is readable from the first paint. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) { .art-hero-copy > *, .art-hero-robot { animation-name: art-hero-slide; } }
+@keyframes art-hero-slide { from { transform: translateY(26px); } }
 @keyframes art-hero-wipe { from { background-size: 0 100%; } }
 @keyframes art-hero-pop { from { opacity: 0; transform: scale(.6); } }
 @keyframes art-hero-type { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0); } }
