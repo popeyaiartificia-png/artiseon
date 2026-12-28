@@ -128,8 +128,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const inView = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
   const timer = setInterval(() => {
     if (pop.open || Date.now() - localStorage.getItem("art-offer") < ART_POP_EVERY) return clearInterval(timer);
-    // Never over a form, a field or a page in the background: try again later.
-    if (document.hidden || document.activeElement.matches("input, select, textarea") || [...document.querySelectorAll(".artiseon-form")].some(inView)) return;
+    // Never over a form, a field, the open chat or a page in the background: try again later.
+    if (document.hidden || document.querySelector(".ac-panel[open]") || document.activeElement.matches("input, select, textarea") || [...document.querySelectorAll(".artiseon-form")].some(inView)) return;
     open();
   }, ART_POP_AFTER);
 });
@@ -274,3 +274,150 @@ document.addEventListener("shown.bs.collapse", (e) => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   e.target.closest(".wpr-faq-area .accordion-item")?.querySelector(".accordion-header").scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
 });
+
+// Chat assistant, on every page. No AI service and no API key: every answer is written here, and nothing typed leaves the browser.
+// a: ways to give the same answer; it starts on a random one and moves to the next each time. when: typed questions it also answers. link: [label, address].
+const ART_CHAT = [
+  {
+    q: "What is the difference between SEO, AEO and GEO?",
+    when: /^(?!.*audit)(?=.*\b(seo|aeo|geo)\b).*(differen|\bvs\b|versus|compare|what is|what'?s|what are|mean|explain)/,
+    a: [
+      "They overlap, but each has its own job. SEO helps people find your website in search engines such as Google. AEO shapes your pages so they answer questions directly. GEO is about how AI tools such as ChatGPT understand and describe your business. They work best together.",
+      "Think of three places a customer can meet you. SEO: the search results. AEO: the direct answer to their question. GEO: the reply an AI assistant writes for them. We plan all three together, because the work overlaps.",
+      "Here is an example. Someone searches for a service and finds your page: that is SEO. They ask a question and your page gives the clear answer: that is AEO. They ask an AI assistant for options, and it understands who you are and what you do: that is GEO.",
+      "The short version: SEO is about being found, AEO is about being the answer, and GEO is about being understood by AI. Good, well-organised information on your website helps with all three.",
+    ],
+  },
+  {
+    q: "Do you guarantee first-page rankings?",
+    when: /guarantee|promise|first.?page|page (one|1)\b|top of google|rank (me|us|first|number|no\b|#)/,
+    a: [
+      "No, and no responsible provider can. Search engines control their own rankings, and results change with competition, location, query and time. What we do is agree on measurable work, report progress and adjust based on evidence.",
+      "Honestly, no. Nobody outside the search engine decides the results. We start by measuring where you are today, agree which numbers matter to you, and report against them.",
+      "We can't promise a position. The same search can show different results in another place or on another day. You will know what work is agreed, how it is measured and what has changed.",
+      "No. That goes for Google rankings and for being mentioned by ChatGPT or other AI tools. We improve the quality and clarity of your information, track what happens, and adjust the plan from there.",
+    ],
+  },
+  {
+    q: "What is included in the free audit?",
+    when: /^(?!.*\bpaid\b).*audit/,
+    link: ["Request a free audit", "/contact/?route=Free%20Visibility%20Audit#f-name"],
+    a: [
+      "We look at selected visible parts of your website and search presence, across SEO, AEO and GEO, and point out what deserves a closer look. It is a first assessment, not a full technical audit.",
+      "You get an initial review: what we noticed, which opportunities are visible, and a conversation about next steps. We confirm the exact scope after you send your request.",
+      "Think of it as a first check-up for your search visibility. It covers selected parts you can see from the outside. A full technical crawl and a complete competitor analysis belong to the paid audit.",
+      "It is a quick way to see where you stand. We review selected parts of your website and how you show up in search, then share our observations. If something needs deeper work, we will discuss it with you.",
+    ],
+  },
+  {
+    q: "What is the difference between a free audit and a paid audit?",
+    when: /\bpaid\b.*audit|audit.*\bpaid\b/,
+    link: ["Ask about a paid audit", "/contact/?route=Comprehensive%20Paid%20Audit#f-name"],
+    a: [
+      "The free audit gives you first observations. The paid audit is a full diagnosis of your technical SEO, content, competitors, AEO and GEO signals and conversion paths, with prioritised recommendations and a roadmap.",
+      "It comes down to depth. Free: an initial look at selected visible areas. Paid: a structured study that ends with a list of issues by priority, a 90-day action roadmap and a review meeting with your team.",
+      "The free audit helps you see whether there is something worth fixing. The paid audit tells you what is limiting your visibility and what to do about it, in order of priority.",
+      "Start with the free one if you want a first picture. Choose the paid one if you need the detail: keyword and page opportunities, content gaps, competitor findings and a 90-day action roadmap.",
+    ],
+  },
+  {
+    q: "Can you manage everything for us?",
+    when: /(manage|handle|run|do|take care of) (everything|it all|all|it|this)\b|dedicated manager|full.?service|done.for.you/,
+    link: ["Discuss a programme", "/contact/#f-name"],
+    a: [
+      "Yes, within the scope we agree together. You can choose an AI-enabled managed programme with specialist oversight, or a dedicated manager who coordinates the team for you.",
+      "Yes. There are two ways to do it. In one, AI workflows do the recurring work and our specialists supervise it. In the other, a named manager is your point of contact and runs the programme with our team.",
+      "We can. Research, content planning, technical work, monitoring and reporting can all sit with us. How much we handle, and what needs your approval, is agreed at the start.",
+      "Yes, and you stay in control. We agree the scope, the approvals and the reporting first. Then either our AI-enabled programme or a dedicated manager keeps the work moving.",
+    ],
+  },
+];
+const ART_CHAT_HELLO = {
+  when: /^(hi+|hello|hey|namaste|good (morning|afternoon|evening))( there)?\W*$/,
+  a: [
+    "Hi! I'm Artiseon's automated assistant. What would you like to know?",
+    "Hello, and welcome to Artiseon. I'm an automated assistant. Pick a question below or type your own.",
+    "Hi there! I'm the Artiseon assistant, a bot with answers to the questions we hear most. Where shall we start?",
+  ],
+};
+const ART_CHAT_THANKS = { when: /^(ok(ay)? )?(thanks|thank you|thx)\b.{0,20}$/, a: ["You're welcome! Is there anything else you would like to know?", "Happy to help. Ask me another one any time."] };
+const ART_CHAT_OTHER = {
+  a: [
+    "I don't have a ready answer for that one, but our team can help. Send it to them here:",
+    "That is a question for our team. You can pass it on with the button below:",
+    "I'd rather not guess at that. Our team can give you a proper answer:",
+  ],
+};
+// Prices depend on the agreed scope, so a question about cost always goes to the team.
+const artChatFind = (text) => {
+  const t = text.toLowerCase().replace(/’/g, "'").trim();
+  return (!/\b(pric|costs?\b|how much|fees?\b|charges?\b|quote)/.test(t) && [ART_CHAT_HELLO, ART_CHAT_THANKS, ...ART_CHAT].find((item) => item.when.test(t))) || ART_CHAT_OTHER;
+};
+const artChatNext = (item) => item.a[(item.n = ((item.n ?? Math.floor(Math.random() * item.a.length)) + 1) % item.a.length)];
+
+document.addEventListener("DOMContentLoaded", () => {
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  document.body.insertAdjacentHTML("beforeend", `<button type="button" class="ac-launch" aria-haspopup="dialog" aria-label="Open chat"><i class="ac-face"></i></button>
+<dialog class="ac-panel" aria-labelledby="ac-title">
+  <div class="ac-head"><i class="ac-face"></i><div><strong id="ac-title" tabindex="-1" autofocus>Artiseon Assistant</strong><span>Automated answers, any time</span></div>
+    <button type="button" class="ac-close" aria-label="Close chat">${icon("M5 5l14 14M19 5 5 19")}</button></div>
+  <div class="ac-log" role="log" tabindex="0" aria-label="Conversation"></div>
+  <form class="ac-form"><input type="text" aria-label="Your question" placeholder="Type your question…" maxlength="500" autocomplete="off" enterkeyhint="send"><button aria-label="Send">${icon("M4 12h15M13 6l6 6-6 6")}</button></form>
+</dialog>`);
+  const panel = document.querySelector(".ac-panel"), log = panel.querySelector(".ac-log"), form = panel.querySelector(".ac-form"), input = form.querySelector("input");
+  const add = (tag, cls, text, to = log) => { const el = Object.assign(document.createElement(tag), { className: cls, textContent: text }); to.append(el); return el; };
+  const link = ([label, href], to) => { add("a", "ac-link", label, to).href = href; };
+  const chips = add("div", "ac-chips", "");
+  let typing = false;
+
+  const reply = (item, asked) => {
+    typing = true;
+    chips.remove(); // back under the answer once it is there
+    const text = artChatNext(item), bubble = add("div", "ac-msg bot typing", "");
+    bubble.innerHTML = "<i></i><i></i><i></i>";
+    log.scrollTop = log.scrollHeight;
+    setTimeout(() => {
+      bubble.classList.remove("typing");
+      bubble.textContent = text;
+      if (item === ART_CHAT_OTHER) link(["Send this question to the team", "/contact/#ask=" + encodeURIComponent(asked.textContent)], bubble);
+      else if (item.link) link(item.link, bubble);
+      ART_CHAT.forEach((i) => (i.chip.hidden = i === item));
+      log.append(chips);
+      log.scrollTop = asked ? asked.offsetTop - 16 : 0; // question and answer stay in view, the next questions follow below
+      typing = false;
+    }, Math.min(600 + text.length * 6, 1900));
+  };
+  const ask = (item, text) => { if (!typing) reply(item, add("div", "ac-msg me", text)); };
+
+  ART_CHAT.forEach((item) => {
+    item.chip = add("button", "", item.q, chips);
+    item.chip.type = "button";
+    item.chip.addEventListener("click", () => { ask(item, item.q); log.focus({ preventScroll: true }); }); // the chip itself is about to go
+  });
+  add("a", "", "Ask something else", chips).href = "/contact/#f-name";
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text || typing) return;
+    input.value = "";
+    ask(artChatFind(text), text);
+  });
+  document.querySelector(".ac-launch").addEventListener("click", () => {
+    panel.show();
+    if (!log.querySelector(".ac-msg")) reply(ART_CHAT_HELLO);
+  });
+  panel.addEventListener("click", (e) => { if (e.target.closest(".ac-close, a")) panel.close(); });
+  panel.addEventListener("keydown", (e) => { if (e.key === "Escape") panel.close(); });
+  panel.addEventListener("wheel", (e) => e.stopPropagation(), { passive: true }); // smoothscroll.js would scroll the page behind
+});
+
+// A question the chat could not answer arrives at the contact form already written. It travels after the "#", which browsers do not send to the server.
+const artAsked = () => {
+  const asked = new URLSearchParams(location.hash.slice(1)).get("ask"), box = document.querySelector('#contact [name="message"]');
+  if (!asked || !box) return;
+  box.value = asked;
+  box.form.elements.name.focus();
+};
+window.addEventListener("load", artAsked);
+window.addEventListener("hashchange", artAsked);

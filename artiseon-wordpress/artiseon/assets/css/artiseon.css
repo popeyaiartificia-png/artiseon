@@ -1405,3 +1405,37 @@ body:has(.sv-group:not(.sv-progs):target) .sv-group:not(:target, .sv-progs) { di
   .wpr-blog-area .article-blog .infor_sub { margin-bottom: 4px; font-size: 14px; }
   .wpr-blog-area .article-blog h3 { margin: 0; font-size: 18px; line-height: 1.25; }
 }
+
+/* ---------- chat assistant, bottom right (markup and answers: ART_CHAT in artiseon.js) ---------- */
+.ac-face { display: block; flex: none; background: url(../images/artiseon/mascot.png) 62% 2% / 210% no-repeat; } /* the mascot, zoomed in on its head */
+.ac-launch { position: fixed; z-index: 99; right: 20px; bottom: 36px; width: 62px; height: 62px; padding: 5px; border: 2px solid var(--color-primary); border-radius: 0; background: var(--art-ink); box-shadow: 0 10px 22px -6px rgba(0, 0, 0, .45); transition: transform .2s; animation: hp-tab .45s cubic-bezier(.3, 1.6, .5, 1); }
+.ac-launch::after { content: ""; position: absolute; right: 10px; top: 100%; border: solid transparent; border-width: 0 0 12px 14px; border-top: 12px solid var(--color-primary); border-bottom: 0; } /* speech-bubble tail */
+.ac-launch .ac-face { width: 100%; height: 100%; } .ac-launch:hover { transform: translateY(-4px); }
+#goTop { right: 32px; bottom: 114px; } /* above the chat button */
+.ac-launch:has(+ .ac-panel[open]), body:has(.ac-panel[open]) #goTop, body:has(#side-bar.show) .ac-launch { display: none; }
+
+.ac-panel { position: fixed; inset: auto 20px 24px auto; z-index: 1001; width: 390px; max-width: none; height: min(640px, 100dvh - 48px); max-height: none; margin: 0; padding: 0; border: 2px solid var(--art-ink); background: #fff; color: var(--art-ink); font: 400 16px/1.5 var(--font-secondary); box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .5); }
+.ac-panel[open] { display: flex; flex-direction: column; animation: ac-open .28s ease-out; }
+@keyframes ac-open { from { opacity: 0; transform: translateY(24px); } }
+.ac-head { display: flex; flex: none; align-items: center; gap: 12px; padding: 12px 0 12px 14px; background: var(--art-ink); color: #fff; }
+.ac-head .ac-face { width: 44px; height: 44px; background-color: #1D1D1D; }
+.ac-head div { flex: 1; min-width: 0; } .ac-head strong { display: block; font-size: 18px; line-height: 1.25; outline: 0; } .ac-head span { font-size: 14px; color: #C9CDD3; }
+.ac-panel button { border-radius: 0; font: inherit; } .ac-panel svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ac-close, .ac-form button { display: grid; flex: none; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; background: none; color: var(--color-primary); }
+.ac-log { position: relative; display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 0; padding: 16px; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; background: var(--color-bg-1); }
+.ac-log:focus-visible { outline-offset: -3px; }
+.ac-msg { flex: none; max-width: 86%; padding: 11px 14px; overflow-wrap: anywhere; animation: ac-open .22s ease-out; }
+.ac-msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--color-border); } .ac-msg.me { align-self: flex-end; background: var(--color-primary); }
+.ac-link { display: block; width: max-content; max-width: 100%; margin-top: 10px; padding: 9px 14px; background: var(--art-ink); color: #fff; font-weight: 600; } .ac-link:hover { color: var(--color-primary); }
+.ac-msg.typing { display: flex; gap: 5px; padding: 17px 16px; } .typing i { width: 7px; height: 7px; background: var(--art-ink); animation: ac-dot 1s infinite; } .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes ac-dot { 0%, 60%, 100% { opacity: .25; transform: none; } 30% { opacity: 1; transform: translateY(-4px); } }
+.ac-chips { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 8px; animation: ac-open .3s ease-out; }
+.ac-chips > * { max-width: 92%; padding: 9px 13px; border: 1px solid var(--art-ink); background: #fff; color: var(--art-ink); font-size: 15px !important; line-height: 1.35; text-align: left; } .ac-chips > [hidden] { display: none; }
+@media (hover: hover) { .ac-chips > :hover { background: var(--art-ink); color: var(--color-primary); } } /* on phones the last tap would stay highlighted */
+.ac-form { display: flex; flex: none; margin: 0; border-top: 2px solid var(--art-ink); }
+.ac-form input { flex: 1; min-width: 0; height: 52px; padding: 0 14px; border: 0; border-radius: 0; background: #fff; color: var(--art-ink); font: 400 16px var(--font-secondary); } .ac-form input::placeholder { color: #5B626E; opacity: 1; }
+.ac-form input:focus-visible { outline: 2px solid var(--art-ink); outline-offset: -4px; } .ac-form button { background: var(--color-primary); color: var(--art-ink); } .ac-form button:hover { background: var(--art-ink); color: var(--color-primary); }
+@media (max-width: 767px) {
+  .ac-launch { right: 14px; bottom: 34px; width: 56px; height: 56px; } #goTop { right: 23px; bottom: 106px; }
+  .ac-panel { inset: 0; width: 100%; height: 100dvh; border: 0; }
+}
