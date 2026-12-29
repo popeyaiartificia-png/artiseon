@@ -18,7 +18,8 @@ def hero():
     tiles = "".join(f'<li style="--i:{i};left:{spot(i)[0] / 19.11:.2f}%;top:{spot(i)[1] / 8.19:.2f}%"><img src="{IMG}/ai/{file}.svg" alt="" width="28" height="28"><span>{name}</span></li>'
                     for i, (file, name) in enumerate(AI_PLATFORMS))
     arc = "M769 281A295 295 0 0 1 1327 105"
-    faces = "".join(f'<img src="{GEN}/crew-{k}-face.webp" alt="" width="132" height="132">' for k in ("seo", "manager", "sales"))
+    # Each photo opens the same card as its name; the names are the links that keyboards and screen readers use.
+    faces = "".join(f'<a href="#your-{k}" tabindex="-1" aria-hidden="true"><img src="{GEN}/crew-{k}-face.webp" alt="" width="132" height="132"></a>' for k in ("manager", "seo"))
     return f"""<section class="art-hero" aria-labelledby="hero-title"><div class="container"><div class="art-hero-frame square-dot">
   <div class="art-hero-card">
     <div class="art-hero-copy">
@@ -29,8 +30,8 @@ def hero():
         <a class="art-hero-primary" href="{PRIMARY_CTA[1]}">Get a free visibility audit</a>
         <a class="art-hero-secondary" href="{SECONDARY_CTA[1]}">Book a strategy meeting</a>
       </div>
-      <a class="art-hero-team" href="#your-team"><span class="faces">{faces}</span>
-        <span>With your own <b>dedicated manager</b>, <br>SEO expert and sales contact</span></a>
+      <div class="art-hero-team"><span class="faces">{faces}</span>
+        <span><strong>Two experts. All yours.</strong> A <a href="#your-manager"><b>dedicated manager</b></a> and a <a href="#your-seo"><b>dedicated SEO expert</b></a></span></div>
     </div>
     <figure class="art-hero-scene">
       <picture>
@@ -55,7 +56,7 @@ def hero():
 def your_team():
     """The three people a client gets. The manager comes first in the code and stands in the middle on desktop; each bubble is a question the client can ask that person. Styles: art-team in artiseon.css."""
     def card(key, alt, ask, title, line, items, extra=""):
-        return f"""<article class="tm-card {key}"><div class="tm-photo">{img("crew-" + key, alt)}<p class="tm-ask"><span class="visually-hidden">You can ask: </span>{ask}</p></div>
+        return f"""<article id="your-{key}" class="tm-card {key}"><div class="tm-photo">{img("crew-" + key, alt)}<p class="tm-ask"><span class="visually-hidden">You can ask: </span>{ask}</p></div>
     <div class="tm-body"><h3>{title}</h3><p>{line}</p><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul>{extra}</div></article>"""
     url = "/dedicated-search-growth-management/"
     cards = (card("manager", "A smiling account manager in a black suit with her arms crossed", "What happens this month?",

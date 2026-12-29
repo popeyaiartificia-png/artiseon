@@ -220,19 +220,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* the three people, under the hero buttons; links to the team section */
 .art-hero-team { display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; color: var(--color-heading-1); font-size: 16px; font-weight: 500; line-height: 1.4; }
 .art-hero-team b { font-weight: 700; background: linear-gradient(var(--color-primary) 0 0) 0 100% / 100% 3px no-repeat; transition: background-size .25s; }
-.art-hero-team:hover { color: var(--color-heading-1); } .art-hero-team:hover b { background-size: 100% 100%; }
+.art-hero-team:hover, .art-hero-team a { color: var(--color-heading-1); } a.art-hero-team:hover b, .art-hero-team a:hover b { background-size: 100% 100%; }
+.art-hero-team strong { display: block; font: 700 22px/1.25 var(--font-secondary); letter-spacing: -.02em; }
 .art-hero-team .faces { display: flex; align-items: center; flex: none; }
 .art-hero-team img { width: 44px; height: 44px; border: 2px solid #fff; border-radius: 50%; }
-.art-hero-team img:nth-child(2) { position: relative; z-index: 1; width: 58px; height: 58px; margin: 0 -12px; border-color: var(--color-heading-1); }
+.art-hero-team img:nth-child(2) { position: relative; z-index: 1; width: 58px; height: 58px; margin: 0 -12px; border-color: var(--color-heading-1); } /* three-photo version still stored in WordPress */
+.art-hero-team .faces a:first-child { position: relative; z-index: 1; margin-right: -12px; } .art-hero-team .faces a:first-child img { width: 58px; height: 58px; border-color: var(--color-heading-1); }
 
 /* ---------- your team: the manager in the middle, two specialists step out from behind (markup: your_team() in tools/home.py) ---------- */
 .art-team .section-inner { padding: 96px 60px 60px; }
 .art-team p { margin: 0; }
 .art-team .sh-head { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); } .art-team .sh-head .section-title { font-size: clamp(34px, 3.8vw, 60px); }
+.art-team .section-title em { font-style: normal; background: linear-gradient(var(--color-primary) 0 0) 0 92% / 100% .3em no-repeat; display: inline-block; }
 .tm-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr); gap: 20px; align-items: end; }
 .tm-card { display: flex; flex-direction: column; background: var(--color-bg-1); }
 .tm-card.manager { --on: #fff; --soft: #C3C7CB; --mark: var(--color-primary); order: 1; position: relative; z-index: 1; background: var(--art-ink); }
 .tm-card.seo { order: 0; } .tm-card.sales { order: 2; }
+.tm-card:target { box-shadow: 0 0 0 6px var(--color-primary); } /* the one picked in the hero */
 .tm-photo { position: relative; aspect-ratio: 8 / 9; background: #D7DCE5; }
 .tm-card.manager .tm-photo { aspect-ratio: 10 / 11; background: var(--color-primary); }
 .tm-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; } /* keep the backdrop above the head: the bubble sits there */
@@ -249,7 +253,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tm-card.manager h3 { font-size: clamp(32px, 2.6vw, 42px); }
 .tm-card.manager .tm-body > p { font-size: 18px; }
 .tm-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
-.tm-act .wpr-btn { color: #000; }
+.tm-act .btn-white { color: #000; }
+.tm-act .btn-primary { padding-inline: 16px; line-height: 1.25; text-align: center; text-wrap: balance; }
 .tm-act .wy-more { color: #fff; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-primary); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 /* plays once, when wow.js sees the cards */
 .tm-cards.animated .manager { animation: art-hero-rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }

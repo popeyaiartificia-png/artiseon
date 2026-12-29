@@ -98,7 +98,7 @@ def assets():
     # Existing imports can still contain the original hero block.
     seen = set()
     todo = {SITE / "assets/images" / name for name in (
-        "artiseon/gen/hero-agent.webp", "artiseon/gen/industry-hero-wheel.webp", "banner/icon/arrow-left.svg", "banner/icon/arrow-right.svg")}
+        "artiseon/gen/hero-agent.webp", "artiseon/gen/crew-sales-face.webp", "artiseon/gen/industry-hero-wheel.webp", "banner/icon/arrow-left.svg", "banner/icon/arrow-right.svg")}
     for s in [f.read_text(encoding="utf-8") for f in SITE.rglob("*.html")] + [php]:
         todo |= {SITE / u for u in re.findall(r'/(assets/[^"?\')\s]+\.\w+)', s)}
     while todo:
