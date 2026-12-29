@@ -229,6 +229,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .art-team .section-inner { padding: 96px 60px 60px; }
 .art-team p { margin: 0; }
 .art-team .sh-head { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); } .art-team .sh-head .section-title { font-size: clamp(34px, 3.8vw, 60px); }
+.art-team .section-title em { font-style: normal; background: linear-gradient(var(--color-primary) 0 0) 0 92% / 100% .3em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .tm-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr); gap: 20px; align-items: end; }
 .tm-card { display: flex; flex-direction: column; background: var(--color-bg-1); }
 .tm-card.manager { --on: #fff; --soft: #C3C7CB; --mark: var(--color-primary); order: 1; position: relative; z-index: 1; background: var(--art-ink); }

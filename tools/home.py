@@ -63,14 +63,15 @@ def your_team():
                   ["Plans each month with you", "Coordinates every specialist", "Reports against your roadmap"],
                   f'<div class="tm-act">{btn("Get a dedicated manager", url, kind="white")}<a class="wy-more" href="{url}">See what your manager covers</a></div>') +
              card("seo", "An SEO specialist in glasses holding a laptop", "Why did this page drop?",
-                  "Dedicated SEO expert", "Decides what to fix first, and sees it through.",
-                  ["Technical and on-page SEO", "Content for AI answers", "Rankings and citations"]) +
+                  "Dedicated AEO or SEO expert", "Decides what to fix first, and sees it through.",
+                  ["Technical and on-page SEO", "Content for AI answers", "Rankings and citations"],
+                  f'<div class="tm-act">{btn("Get your own AEO or SEO expert", url, icon=False)}</div>') +
              card("sales", "A sales lead in a navy blazer explaining something", "Can we add a new market?",
                   "Dedicated sales contact", "Settles scope and cost before any work starts.",
                   ["Clear quotes and scope", "New markets and services", "Changes to your plan"]))
     return f"""<section id="your-team" class="art-team mb--16"><div class="container"><div class="section-inner bg-white border-1">
-  <div class="sh-head">{title_area("YOUR TEAM", "<span>Your own dedicated manager.</span> <span>Your own dedicated team.</span>")}
-    <p>One manager runs your search programme. A dedicated SEO expert and a dedicated sales contact work beside them, so you always know who to ask.</p></div>
+  <div class="sh-head">{title_area("YOUR TEAM", "<span>Your own <em>dedicated manager.</em></span> <span>Your own <em>AEO or SEO expert.</em></span>")}
+    <p>You get both. Your manager runs the search programme, and your expert decides what to fix and sees it through. A dedicated sales contact handles scope and cost.</p></div>
   <div class="tm-cards wow" data-wow-offset="260">{cards}</div>
 </div></div></section>"""
 
