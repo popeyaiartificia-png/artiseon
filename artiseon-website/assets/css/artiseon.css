@@ -236,7 +236,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tm-card { display: flex; flex-direction: column; background: var(--color-bg-1); }
 .tm-card.manager { --on: #fff; --soft: #C3C7CB; --mark: var(--color-primary); order: 1; position: relative; z-index: 1; background: var(--art-ink); }
 .tm-card.seo { order: 0; } .tm-card.sales { order: 2; }
-.tm-card:target { box-shadow: 0 0 0 6px var(--color-primary); } /* the one picked in the hero */
 .tm-photo { position: relative; aspect-ratio: 8 / 9; background: #D7DCE5; }
 .tm-card.manager .tm-photo { aspect-ratio: 10 / 11; background: var(--color-primary); }
 .tm-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; } /* keep the backdrop above the head: the bubble sits there */
