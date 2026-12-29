@@ -36,6 +36,17 @@ def check(size):
         assert not errs, errs
         top, chat = pg.locator("#goTop").bounding_box(), pg.locator(".ac-launch").bounding_box()
         assert top["y"] + top["height"] < chat["y"], "back-to-top overlaps the chat button"
+        # round button; its bubble says "Chat with us" (always beside it on wide screens, for a few seconds above it on phones)
+        assert chat["width"] == chat["height"] and pg.evaluate("getComputedStyle(document.querySelector('.ac-launch')).borderRadius") == "50%"
+        pg.reload(wait_until="load"); pg.wait_for_timeout(2600); shot("bubble")
+        say, tab = pg.locator(".ac-say").bounding_box(), pg.locator(".hp-tab").bounding_box()
+        said = lambda: pg.evaluate("getComputedStyle(document.querySelector('.ac-say'), '::before').content")
+        assert pg.locator(".ac-say").is_visible() and said() == '"Chat with us"', said()
+        assert say["x"] >= 0 and (say["x"] > tab["x"] + tab["width"] or say["y"] + say["height"] < tab["y"]), "bubble overlaps the Cut costs tab"
+        pg.evaluate("scrollTo(0, document.body.scrollHeight / 2)"); pg.wait_for_timeout(500); shot("scrolled")
+        assert w > 767 or not pg.locator("#goTop").is_visible(), "back-to-top covers the bubble"
+        pg.hover(".ac-launch"); pg.wait_for_timeout(300); assert said() == '"Talk with us"', said(); shot("hover")
+        pg.wait_for_timeout(6500); assert pg.locator(".ac-say").is_visible() == (w > 767)
         pg.click(".ac-launch")
         done = lambda n: pg.wait_for_function("n => document.querySelectorAll('.ac-msg.bot:not(.typing)').length === n && !!document.querySelector('.ac-log .ac-chips')", arg=n)
         done(1); pg.wait_for_timeout(500); shot("open"); n = 1; sent.clear()

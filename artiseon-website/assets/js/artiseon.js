@@ -357,7 +357,7 @@ const artChatNext = (item) => item.a[(item.n = ((item.n ?? Math.floor(Math.rando
 
 document.addEventListener("DOMContentLoaded", () => {
   const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  document.body.insertAdjacentHTML("beforeend", `<button type="button" class="ac-launch" aria-haspopup="dialog" aria-label="Open chat"><i class="ac-face"></i></button>
+  document.body.insertAdjacentHTML("beforeend", `<button type="button" class="ac-launch" aria-haspopup="dialog" aria-label="Chat with us"><i class="ac-face"></i><span class="ac-say"></span></button>
 <dialog class="ac-panel" aria-labelledby="ac-title">
   <div class="ac-head"><i class="ac-face"></i><div><strong id="ac-title" tabindex="-1" autofocus>Artiseon Assistant</strong><span>Automated answers, any time</span></div>
     <button type="button" class="ac-close" aria-label="Close chat">${icon("M5 5l14 14M19 5 5 19")}</button></div>
