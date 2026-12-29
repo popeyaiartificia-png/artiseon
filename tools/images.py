@@ -142,6 +142,15 @@ IMAGES = {
         "a web consultant and a business owner side by side at a dark desk in the evening, reviewing a website on a large "
         "monitor. She points a pen at one section of an abstract page layout; printed pages on the desk have sections circled "
         "in lime green. Monitor and both faces in the left three quarters of the frame, seen from behind and to the side."),
+    "crew-manager": (1000, 1250, "P1", "Home team section, centre: dedicated manager (and the hero's small round photos)",
+        "an Indian woman in her late thirties, a senior account manager, arms loosely crossed, warm confident smile, tailored "
+        "black suit jacket over a white top, shoulder-length dark hair. Backdrop: vivid lime green #98FF03."),
+    "crew-seo": (1000, 1250, "P1", "Home team section, left: dedicated SEO expert",
+        "an Indian man in his early thirties, an SEO specialist, holding a closed slim graphite laptop against his side, thoughtful "
+        "friendly half-smile, thin black glasses, short beard, charcoal knit polo. Backdrop: very pale cool grey #E3E6EB."),
+    "crew-sales": (1000, 1250, "P1", "Home team section, right: dedicated sales contact",
+        "an Indian man in his mid forties, a client sales lead, one hand mid-gesture as if explaining something, open easy smile, "
+        "clean shaven, greying temples, dark navy blazer over an open-collar white shirt. Backdrop: very pale cool grey #E3E6EB."),
     "og-image": (1200, 630, "P1", "Social share image (Open Graph) for every page",
         "Wide: the Artiseon mascot on the left on a matte black background with neon green pixel squares in the "
         "corners; leave the right two-thirds empty dark space (the logo is overlaid later)."),
@@ -238,7 +247,10 @@ def import_images(src):
             nw = int(im.height * r); box = ((im.width - nw) // 2, 0, (im.width + nw) // 2, im.height)
         else:
             nh = int(im.width / r); box = (0, (im.height - nh) // 2, im.width, (im.height + nh) // 2)
-        im.crop(box).resize((w, h), Image.LANCZOS).save(GEN / f"{f.stem}.webp", quality=82)
+        im = im.crop(box).resize((w, h), Image.LANCZOS)
+        im.save(GEN / f"{f.stem}.webp", quality=82)
+        if f.stem.startswith("crew-"):  # the round photo in the home hero: head and shoulders
+            im.crop((230, 290, 770, 830)).resize((132, 132), Image.LANCZOS).save(GEN / f"{f.stem}-face.webp", quality=85)
         done.append(f.stem)
     print("imported:", ", ".join(sorted(done)) or "nothing (file names must match the brief keys)")
 
@@ -285,6 +297,11 @@ def full_prompt(key):
         return (f"Candid editorial photograph of {subject} Warm low-key lamp light, deep charcoal surroundings, 50mm f/2, "
                 f"natural film-like colour, real skin texture, unposed, not looking at camera. Output {w}x{h}px. "
                 "No text, no logos, no readable screens.")
+    if key.startswith("crew-"):
+        return (f"Studio portrait photograph of {subject} The backdrop is one seamless sheet of paper in that single flat colour, evenly lit, "
+                "filling the whole frame. Waist-up, body centred, eyes to camera at eye level, head in the middle third of the height, "
+                "generous empty backdrop above the head (at least a quarter of the height). 85mm f/5.6, large soft key light from the left, "
+                f"neutral colour on the skin, real skin texture, natural retouching. Portrait format, will be cropped to {w}x{h}px. No text, no logos, no props other than those named.")
     std = {"1:1": 1, "4:5": .8, "2:3": 2/3, "1:2": .5, "16:9": 16/9, "1.91:1": 1.91, "4:3": 4/3, "2:1": 2}
     ratio = min(std, key=lambda k: abs(std[k] - w / h))
     palette = ("Palette: white background with matte black and neon green #98FF03 accents only."

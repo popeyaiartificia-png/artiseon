@@ -18,6 +18,7 @@ def hero():
     tiles = "".join(f'<li style="--i:{i};left:{spot(i)[0] / 19.11:.2f}%;top:{spot(i)[1] / 8.19:.2f}%"><img src="{IMG}/ai/{file}.svg" alt="" width="28" height="28"><span>{name}</span></li>'
                     for i, (file, name) in enumerate(AI_PLATFORMS))
     arc = "M769 281A295 295 0 0 1 1327 105"
+    faces = "".join(f'<img src="{GEN}/crew-{k}-face.webp" alt="" width="132" height="132">' for k in ("seo", "manager", "sales"))
     return f"""<section class="art-hero" aria-labelledby="hero-title"><div class="container"><div class="art-hero-frame square-dot">
   <div class="art-hero-card">
     <div class="art-hero-copy">
@@ -28,6 +29,8 @@ def hero():
         <a class="art-hero-primary" href="{PRIMARY_CTA[1]}">Get a free visibility audit</a>
         <a class="art-hero-secondary" href="{SECONDARY_CTA[1]}">Book a strategy meeting</a>
       </div>
+      <a class="art-hero-team" href="#your-team"><span class="faces">{faces}</span>
+        <span>With your own <b>dedicated manager</b>, <br>SEO expert and sales contact</span></a>
     </div>
     <figure class="art-hero-scene">
       <picture>
@@ -46,6 +49,29 @@ def hero():
     </figure>
     <button class="art-hero-pause" type="button" aria-label="Pause animation" aria-pressed="false"></button>
   </div>{corners()}
+</div></div></section>"""
+
+
+def your_team():
+    """The three people a client gets. The manager comes first in the code and stands in the middle on desktop; each bubble is a question the client can ask that person. Styles: art-team in artiseon.css."""
+    def card(key, alt, ask, title, line, items, extra=""):
+        return f"""<article class="tm-card {key}"><div class="tm-photo">{img("crew-" + key, alt)}<p class="tm-ask"><span class="visually-hidden">You can ask: </span>{ask}</p></div>
+    <div class="tm-body"><h3>{title}</h3><p>{line}</p><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul>{extra}</div></article>"""
+    url = "/dedicated-search-growth-management/"
+    cards = (card("manager", "A smiling account manager in a black suit with her arms crossed", "What happens this month?",
+                  "Dedicated manager", "Your one point of contact. Runs the whole programme and answers for it.",
+                  ["Plans each month with you", "Coordinates every specialist", "Reports against your roadmap"],
+                  f'<div class="tm-act">{btn("Get a dedicated manager", url, kind="white")}<a class="wy-more" href="{url}">See what your manager covers</a></div>') +
+             card("seo", "An SEO specialist in glasses holding a laptop", "Why did this page drop?",
+                  "Dedicated SEO expert", "Decides what to fix first, and sees it through.",
+                  ["Technical and on-page SEO", "Content for AI answers", "Rankings and citations"]) +
+             card("sales", "A sales lead in a navy blazer explaining something", "Can we add a new market?",
+                  "Dedicated sales contact", "Settles scope and cost before any work starts.",
+                  ["Clear quotes and scope", "New markets and services", "Changes to your plan"]))
+    return f"""<section id="your-team" class="art-team mb--16"><div class="container"><div class="section-inner bg-white border-1">
+  <div class="sh-head">{title_area("YOUR TEAM", "<span>Your own dedicated manager.</span> <span>Your own dedicated team.</span>")}
+    <p>One manager runs your search programme. A dedicated SEO expert and a dedicated sales contact work beside them, so you always know who to ask.</p></div>
+  <div class="tm-cards wow" data-wow-offset="260">{cards}</div>
 </div></div></section>"""
 
 
@@ -297,7 +323,7 @@ def build():
                "description": "International search visibility and AI technology company delivering SEO, AEO, GEO and agentic AI search operations. Headquartered in Vadodara, Gujarat, India.",
                "address": {"@type": "PostalAddress", "addressLocality": "Vadodara", "addressRegion": "Gujarat", "addressCountry": "IN"}},
               {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": DOMAIN + "/"}]
-    body = (hero() + partners() + showcase() + how_it_works() + enquiry() + shift() + visuals.hub() +
+    body = (hero() + partners() + your_team() + showcase() + how_it_works() + enquiry() + shift() + visuals.hub() +
             marquee() + industries() + ways_to_work(half_price()) +
             faq(FAQ_GENERAL[:7], schema_out=schema))
     return page("/", f"{BRAND} | International SEO, AEO, GEO & AI Search Growth",
