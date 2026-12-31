@@ -1,14 +1,33 @@
 // Artiseon: form validation + submit with the content-master success/error messages; footer year.
 const ART_MAX_PROOF = 5 * 1024 ** 2; // enquiries.php has the same limit
 const artMoney = (n, currency) => new Intl.NumberFormat("en", { ...(currency && { style: "currency", currency }), maximumFractionDigits: 2, trailingZeroDisplay: "stripIfInteger" }).format(n);
+// Sent: the thank-you takes the form's place. The form keeps its values, so a mistyped address can be corrected without filling it all in again.
+const artThanks = (form, text) => {
+  const done = document.createElement("div");
+  done.className = "form-done";
+  done.innerHTML = `<svg viewBox="0 -.5 11 11" aria-hidden="true">${[4, 5, 6, 5, 4, 3, 2].map((y, i) => `<rect x="${i + 2}" y="${y}" width="1.02" height="2" style="--i:${i}"/>`).join("")}</svg>
+    <h2 tabindex="-1">Thanks for responding.</h2><p class="fd-text"></p>
+    <p class="fd-to"><span>/WE WILL REPLY TO</span><b></b></p><button type="button">Wrong address? Edit and send again</button>`;
+  done.querySelector(".fd-text").textContent = text.replace(/^Thank you\.\s*/, "");
+  done.querySelector("b").textContent = form.elements.email.value;
+  const swap = (sent) => {
+    form.hidden = sent;
+    sent ? form.after(done) : done.remove();
+    window.ScrollTrigger?.refresh(); // the page changed height
+  };
+  done.querySelector("button").addEventListener("click", () => { swap(false); form.elements.email.focus(); });
+  swap(true);
+  done.querySelector("h2").focus({ preventScroll: true }); // screen readers read the result
+  done.scrollIntoView({ block: "center" });
+};
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".js-year").forEach((el) => (el.textContent = new Date().getFullYear()));
 
   document.querySelectorAll("form.artiseon-form").forEach((form) => {
-    const msg = form.querySelector(".form-messages");
-    const show = (ok, text) => {
-      msg.textContent = text || (ok ? msg.dataset.success : msg.dataset.error);
-      msg.className = "form-messages " + (ok ? "ok" : "err");
+    const msg = form.querySelector(".form-messages"), send = form.querySelector('[type="submit"]');
+    const fail = (text) => {
+      msg.textContent = text || msg.dataset.error;
+      msg.className = "form-messages err";
     };
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -22,20 +41,23 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!valid) {
         const first = form.querySelector(":invalid");
         first.focus();
-        return show(false, first.validity.customError && first.validationMessage);
+        return fail(first.validity.customError && first.validationMessage);
       }
+      msg.textContent = "";
+      send.disabled = true; // one click, one enquiry
       try {
         // The endpoint is a placeholder until a form backend / CRM is connected.
         const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-        if (!res.ok) return show(false, (await res.json().catch(() => ({}))).message);
+        if (!res.ok) return fail((await res.json().catch(() => ({}))).message);
         // Half-price offer on the pricing section: the price appears only once the spend and proof are in.
         const { spend, currency } = form.elements;
         const half = spend && artMoney(spend.value / 2, currency.value);
-        form.reset();
-        show(true, half && msg.dataset.success.replace("{half}", half));
+        artThanks(form, msg.dataset.success.replace("{half}", half));
         if (half) form.dispatchEvent(new CustomEvent("art:half", { detail: half, bubbles: true }));
       } catch {
-        show(false);
+        fail();
+      } finally {
+        send.disabled = false;
       }
     });
   });

@@ -853,10 +853,42 @@ html:has(.hp-pop:modal) { overflow: hidden; scrollbar-gutter: stable; } /* the g
 .artiseon-form .single-input.consent .consent-label input[type="checkbox"] { position: static; opacity: 1; flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--color-primary); } /* the template hides checkboxes */
 .artiseon-form .single-input.consent [aria-invalid="true"] { outline: 2px solid #ff8f3c; outline-offset: 2px; }
 .artiseon-form .form-messages { margin-top: 16px; font-size: 15px; }
-.artiseon-form .form-messages.ok { color: var(--color-primary); }
 .artiseon-form .form-messages.err { color: #ff8f3c; }
 .artiseon-form [aria-invalid="true"] { border-bottom-color: #ff8f3c !important; }
 @media (max-width: 767px) { .artiseon-form .form-grid { grid-template-columns: 1fr; } }
+.artiseon-form .wpr-btn:disabled { opacity: .55; cursor: progress; }
+/* the dark contact form: room for its placeholders, one height for every field, a send button that stands out */
+@media (min-width: 992px) {
+  .wpr-contact-area .section-inner .contact-form-area { flex: none; align-self: stretch; width: 48%; max-width: 660px; padding: 56px 48px; }
+  .wpr-contact-area .section-inner .left-content-area { padding-top: 56px; padding-bottom: 56px; }
+  .wpr-contact-area .section-inner .left-content-area .location-area { gap: 32px; } .wpr-contact-area .section-inner .left-content-area .location-area ul { gap: 40px; }
+}
+@media (min-width: 992px) and (max-width: 1199px) { .wpr-contact-area .section-inner .contact-form-area { padding: 48px 32px; } }
+.artiseon-form :placeholder-shown { text-overflow: ellipsis; }
+.wpr-contact-area .contact-form-area .artiseon-form .form-grid { align-items: end; }
+.wpr-contact-area .section-inner .contact-form-area .artiseon-form .single-input { margin-bottom: 26px; }
+.wpr-contact-area .section-inner .contact-form-area .artiseon-form .single-input label { margin-bottom: 4px; }
+.wpr-contact-area .section-inner .contact-form-area .artiseon-form :is(input:not([type="checkbox"]), select, textarea) { width: 100%; height: 46px; padding: 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .42); border-radius: 0; font: 500 17px/1.5 var(--font-secondary); transition: border-color .2s, box-shadow .2s; }
+.wpr-contact-area .section-inner .contact-form-area .artiseon-form .single-input textarea { height: 104px; padding: 8px 0; resize: vertical; }
+.wpr-contact-area .section-inner .contact-form-area .artiseon-form .single-input ::placeholder { font-size: 16px; font-weight: 500; }
+.wpr-contact-area .section-inner .contact-form-area .artiseon-form :is(input:not([type="checkbox"]), select, textarea):focus { border-bottom: 1px solid var(--color-primary); box-shadow: 0 2px 0 var(--color-primary); }
+.wpr-contact-area .section-inner .contact-form-area .artiseon-form .form-btn-area { margin-top: 0; }
+.wpr-contact-area .section-inner .contact-form-area .artiseon-form .form-btn-area button { padding: 18px 24px; background: var(--color-primary); box-shadow: none; color: var(--art-ink); }
+/* sent: the thank-you takes the form's place (markup: artThanks() in artiseon.js) */
+:is(.contact-form-area, .enq-form):has(> .form-done) { display: flex; flex-direction: column; }
+.enq-form:has(> .form-done) > :is(.section-title-area, .enq-lead) { display: none; }
+.form-done { --on: #fff; --soft: #C3C7CB; --line: rgba(255, 255, 255, .22); margin-block: auto; }
+.enq-form .form-done { --on: var(--art-ink); --soft: #4B5563; --line: #C9CED6; }
+.form-done svg { display: block; width: 88px; height: 88px; margin-bottom: 32px; background: var(--color-primary); fill: var(--art-ink); }
+.form-done h2 { margin: 0 0 14px; font: 600 clamp(34px, 3.1vw, 48px)/1.08 var(--font-secondary); letter-spacing: -.03em; text-transform: none; text-wrap: balance; color: var(--on); outline: 0; }
+.form-done .fd-text { max-width: 30em; margin: 0 0 32px; font-size: 17px; line-height: 1.55; color: var(--soft); }
+.form-done .fd-to { margin: 0 0 8px; padding: 20px 0 16px; border-top: 1px solid var(--line); }
+.fd-to span { display: block; margin-bottom: 6px; font-size: 14px; line-height: 1.4; color: var(--soft); }
+.fd-to b { font: 600 22px/1.3 var(--font-secondary); overflow-wrap: anywhere; color: var(--on); }
+.form-done button { width: auto; padding: 10px 0; border: 0; background: none; font: 500 16px/1.5 var(--font-secondary); color: var(--on); text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+.form-done button:hover { text-decoration-thickness: 2px; }
+@media (prefers-reduced-motion: no-preference) { .form-done rect { animation: fd-pixel .12s calc(.15s + var(--i) * .06s) both; } }
+@keyframes fd-pixel { from { opacity: 0; } }
 
 /* ---------- breadcrumb ---------- */
 .crumbs { position: relative; z-index: 3; font-size: 14px; margin-bottom: 18px; color: var(--color-body-1); }
@@ -1362,7 +1394,6 @@ html:has(.hp-pop:modal) { overflow: hidden; scrollbar-gutter: stable; } /* the g
 .enq-form .artiseon-form .consent-label { display: flex; color: #4B5563; line-height: 1.5; }
 .enq-form .artiseon-form .consent-label a { color: var(--art-ink); text-decoration: underline; }
 .enq-form .artiseon-form [aria-invalid="true"] { border-bottom-color: #C2410C !important; }
-.enq-form .artiseon-form .form-messages.ok { color: #2F6B00; }
 .enq-form .artiseon-form .form-messages.err { color: #C2410C; }
 .enq-form .artiseon-form .wpr-btn { color: #fff; width: 100%; max-width: 100%; justify-content: center; padding: 18px 24px; }
 .enq-form .artiseon-form .form-btn-area { margin-top: 0; }

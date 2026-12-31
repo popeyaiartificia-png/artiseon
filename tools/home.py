@@ -72,7 +72,7 @@ def your_team():
                   ["Clear quotes and scope", "New markets and services", "Changes to your plan"]))
     return f"""<section id="your-team" class="art-team mb--16"><div class="container"><div class="section-inner bg-white border-1">
   <div class="sh-head">{title_area("YOUR TEAM", "<span>Your own <em>dedicated manager.</em></span> <span>Your own <em>AEO or SEO expert.</em></span>")}
-    <p>You get both. Your manager runs the search programme, and your expert decides what to fix and sees it through. A dedicated sales contact handles scope and cost.</p></div>
+    <p>You get both in one person. Your manager is also your AEO or SEO expert: they run your search programme, decide what to fix and see it through. A dedicated sales contact handles scope and cost.</p></div>
   <div class="tm-cards wow" data-wow-offset="260">{cards}</div>
 </div></div></section>"""
 
